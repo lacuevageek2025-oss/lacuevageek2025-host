@@ -13,6 +13,7 @@
       --purple: #9d5cff;
       --magenta: #ff2a85;
       --amber: #ffb703;
+      --emerald: #00e5a0;
       --text-main: #f4f7fb;
       --text-muted: #94a3b8;
     }
@@ -59,7 +60,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta), var(--amber));
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta), var(--amber), var(--emerald));
     }
 
     header {
@@ -158,6 +159,11 @@
       box-shadow: 0 14px 32px rgba(255, 183, 3, 0.22);
     }
 
+    .card-elnino:hover, .card-elnino:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 14px 32px rgba(0, 229, 160, 0.22);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -198,6 +204,12 @@
       background: rgba(255, 183, 3, 0.14);
       color: #ffd166;
       border: 1px solid rgba(255, 183, 3, 0.35);
+    }
+
+    .card-elnino .icono-box {
+      background: rgba(0, 229, 160, 0.14);
+      color: #66f7c8;
+      border: 1px solid rgba(0, 229, 160, 0.35);
     }
 
     .tag-version {
@@ -271,6 +283,16 @@
 
     .card-gamerhack:hover .btn-lanzar {
       background: var(--amber);
+      color: #05080f;
+    }
+
+    .card-elnino .btn-lanzar {
+      background: rgba(0, 229, 160, 0.16);
+      color: #82f9d2;
+    }
+
+    .card-elnino:hover .btn-lanzar {
+      background: var(--emerald);
       color: #05080f;
     }
 
@@ -380,6 +402,21 @@
         </div>
         <div class="btn-lanzar">
           <span>Abrir GamerHack</span>
+          <span>&#10140;</span>
+        </div>
+      </a>
+
+      <a href="./PS5%20Host-Elnino%20%28FW%2014.22%20%26%2014.23%29/elnino-main/index.html" class="card card-elnino">
+        <div>
+          <div class="card-top">
+            <div class="icono-box">EN</div>
+            <span class="tag-version">ELNINO (PS5) FW 14.22–14.23</span>
+          </div>
+          <h2>ElNino Host (PS5)</h2>
+          <p>Accede al host ElNino para PS5 (firmwares 14.22 y 14.23) desde tu repositorio de GitHub con carga directa de su interfaz y recursos.</p>
+        </div>
+        <div class="btn-lanzar">
+          <span>Abrir ElNino PS5</span>
           <span>&#10140;</span>
         </div>
       </a>
