@@ -12,6 +12,7 @@
       --cyan: #00f2fe;
       --purple: #9d5cff;
       --magenta: #ff2a85;
+      --amber: #ffb703;
       --text-main: #f4f7fb;
       --text-muted: #94a3b8;
     }
@@ -58,7 +59,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta));
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta), var(--amber));
     }
 
     header {
@@ -152,6 +153,11 @@
       box-shadow: 0 14px 32px rgba(255, 42, 133, 0.24);
     }
 
+    .card-gamerhack:hover, .card-gamerhack:focus {
+      border-color: var(--amber);
+      box-shadow: 0 14px 32px rgba(255, 183, 3, 0.22);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -186,6 +192,12 @@
       background: rgba(255, 42, 133, 0.14);
       color: #ff79b4;
       border: 1px solid rgba(255, 42, 133, 0.35);
+    }
+
+    .card-gamerhack .icono-box {
+      background: rgba(255, 183, 3, 0.14);
+      color: #ffd166;
+      border: 1px solid rgba(255, 183, 3, 0.35);
     }
 
     .tag-version {
@@ -250,6 +262,16 @@
     .card-relapse:hover .btn-lanzar {
       background: var(--magenta);
       color: #ffffff;
+    }
+
+    .card-gamerhack .btn-lanzar {
+      background: rgba(255, 183, 3, 0.16);
+      color: #ffd166;
+    }
+
+    .card-gamerhack:hover .btn-lanzar {
+      background: var(--amber);
+      color: #05080f;
     }
 
     footer {
@@ -342,6 +364,21 @@
         </div>
         <div class="btn-lanzar">
           <span>Abrir Relapse PS5</span>
+          <span>&#10140;</span>
+        </div>
+      </a>
+
+      <a href="./GamerHack.github.io-main/index.html" class="card card-gamerhack">
+        <div>
+          <div class="card-top">
+            <div class="icono-box">GH</div>
+            <span class="tag-version">GAMERHACK (PS4) 5.05–14.02</span>
+          </div>
+          <h2>PS4 Exploit Host (GamerHack)</h2>
+          <p>Host clásico por firmware con GoldHEN Multi FW (5.05 y 7.00–14.02), 5.05 v2.5, 6.72, 9.00 y opción para restaurar el host en la Guía del usuario.</p>
+        </div>
+        <div class="btn-lanzar">
+          <span>Abrir GamerHack</span>
           <span>&#10140;</span>
         </div>
       </a>
