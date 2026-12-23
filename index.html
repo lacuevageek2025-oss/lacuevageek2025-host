@@ -114,6 +114,17 @@
       box-shadow: 0 0 8px var(--cyan);
     }
 
+    .cache-bar {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cache-bar span.ok {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
     .aviso-uso {
       display: flex;
       align-items: flex-start;
@@ -312,12 +323,6 @@
       background: rgba(157, 92, 255, 0.12);
     }
 
-    .card-gamerhack .tag-tipo {
-      color: #ffd166;
-      border-color: rgba(255, 183, 3, 0.4);
-      background: rgba(255, 183, 3, 0.1);
-    }
-
     .card-webkitty .tag-tipo {
       color: var(--cyan);
       border-color: rgba(0, 242, 254, 0.35);
@@ -464,6 +469,7 @@
           PS4 + PS5 WEBKIT HOST · GITHUB PAGES
         </span>
       </div>
+      <div class="cache-bar" id="estado-cache">Preparando caché offline...</div>
     </header>
 
     <div class="aviso-uso" role="note">
@@ -586,5 +592,34 @@
     </footer>
   </main>
 
+  <script>
+    (function () {
+      const estadoEl = document.getElementById('estado-cache');
+      if (!('serviceWorker' in navigator)) {
+        if (estadoEl) estadoEl.textContent = 'Caché por navegador estándar (sin Service Worker).';
+        return;
+      }
+
+      window.addEventListener('load', async () => {
+        try {
+          const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+          const actualizarEstado = () => {
+            if (!estadoEl) return;
+            if (!navigator.onLine) {
+              estadoEl.innerHTML = '<span class="ok">Modo offline activo</span> · Sirviendo desde caché local del navegador';
+            } else if (reg.active) {
+              estadoEl.innerHTML = '<span class="ok">Caché lista</span> · Los recursos cargados quedan disponibles sin conexión';
+            }
+          };
+
+          actualizarEstado();
+          window.addEventListener('online', actualizarEstado);
+          window.addEventListener('offline', actualizarEstado);
+        } catch (err) {
+          if (estadoEl) estadoEl.textContent = 'No se pudo activar el Service Worker en este navegador.';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
