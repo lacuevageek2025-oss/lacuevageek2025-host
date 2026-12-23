@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LaCuevaGeek2025 | PS4 & PS5 WebKit+Wobkot Host</title>
+  <title>LaCuevaGeek2025 | PS4 & PS5 WebKit + WobKot Host</title>
   <style>
     :root {
       --bg-dark: #06080d;
-      --bg-card: rgba(16, 22, 36, 0.9);
+      --bg-card: rgba(16, 22, 36, 0.92);
       --border-subtle: rgba(255, 255, 255, 0.09);
       --cyan: #00f2fe;
       --purple: #9d5cff;
@@ -42,12 +42,12 @@
     }
 
     .panel-principal {
-      width: 90%;
-      max-width: 920px;
+      width: 100%;
+      max-width: 980px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: 38px 32px;
+      padding: 38px 32px 28px;
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       position: relative;
       overflow: hidden;
@@ -65,14 +65,14 @@
 
     header {
       text-align: center;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
     .logo-img {
-      width: 155px;
-      height: 155px;
+      width: 150px;
+      height: 150px;
       object-fit: contain;
-      margin-bottom: 0px;
+      margin-bottom: 4px;
       filter: drop-shadow(0 0 18px rgba(0, 242, 254, 0.35)) drop-shadow(0 0 28px rgba(157, 92, 255, 0.25));
       transition: transform 0.25s ease;
     }
@@ -112,6 +112,24 @@
       background: var(--cyan);
       border-radius: 50%;
       box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .aviso-uso {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255, 183, 3, 0.08);
+      border: 1px solid rgba(255, 183, 3, 0.25);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .aviso-uso strong {
+      color: #ffd166;
     }
 
     .bloque-consola {
@@ -155,8 +173,8 @@
 
     .grid-proyectos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
     }
 
     .card {
@@ -166,38 +184,44 @@
       background: linear-gradient(145deg, rgba(25, 34, 54, 0.92), rgba(13, 18, 30, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 16px;
-      padding: 26px 24px;
+      padding: 24px 22px;
       text-decoration: none;
       color: var(--text-main);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover, .card:focus {
+    .card:hover,
+    .card:focus-visible {
       transform: translateY(-4px);
       outline: none;
     }
 
-    .card-webkitty:hover, .card-webkitty:focus {
+    .card-webkitty:hover,
+    .card-webkitty:focus-visible {
       border-color: var(--cyan);
       box-shadow: 0 14px 32px rgba(0, 242, 254, 0.2);
     }
 
-    .card-wobkot:hover, .card-wobkot:focus {
+    .card-wobkot:hover,
+    .card-wobkot:focus-visible {
       border-color: #c59fff;
       box-shadow: 0 14px 32px rgba(157, 92, 255, 0.25);
     }
 
-    .card-relapse:hover, .card-relapse:focus {
+    .card-relapse:hover,
+    .card-relapse:focus-visible {
       border-color: var(--magenta);
       box-shadow: 0 14px 32px rgba(255, 42, 133, 0.24);
     }
 
-    .card-gamerhack:hover, .card-gamerhack:focus {
+    .card-gamerhack:hover,
+    .card-gamerhack:focus-visible {
       border-color: var(--amber);
       box-shadow: 0 14px 32px rgba(255, 183, 3, 0.22);
     }
 
-    .card-elnino:hover, .card-elnino:focus {
+    .card-elnino:hover,
+    .card-elnino:focus-visible {
       border-color: var(--emerald);
       box-shadow: 0 14px 32px rgba(0, 229, 160, 0.22);
     }
@@ -205,13 +229,15 @@
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .icono-box {
       width: 46px;
       height: 46px;
+      flex-shrink: 0;
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -250,30 +276,68 @@
       border: 1px solid rgba(0, 229, 160, 0.35);
     }
 
+    .tags-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
     .tag-version {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      text-align: right;
+    }
+
+    .tag-tipo {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .card-wobkot .tag-tipo {
+      color: #d7beff;
+      border-color: rgba(197, 159, 255, 0.4);
+      background: rgba(157, 92, 255, 0.12);
+    }
+
+    .card-gamerhack .tag-tipo {
+      color: #ffd166;
+      border-color: rgba(255, 183, 3, 0.4);
+      background: rgba(255, 183, 3, 0.1);
+    }
+
+    .card-webkitty .tag-tipo {
+      color: var(--cyan);
+      border-color: rgba(0, 242, 254, 0.35);
+      background: rgba(0, 242, 254, 0.08);
     }
 
     .card h3 {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       margin-bottom: 8px;
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.5;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .card p + p {
-      margin-top: -12px;
+      margin-top: -10px;
     }
 
     .btn-lanzar {
@@ -292,8 +356,8 @@
       background: rgba(0, 242, 254, 0.14);
       color: var(--cyan);
     }
-
-    .card-webkitty:hover .btn-lanzar {
+    .card-webkitty:hover .btn-lanzar,
+    .card-webkitty:focus-visible .btn-lanzar {
       background: var(--cyan);
       color: #05080f;
     }
@@ -302,8 +366,8 @@
       background: rgba(197, 159, 255, 0.16);
       color: #d7beff;
     }
-
-    .card-wobkot:hover .btn-lanzar {
+    .card-wobkot:hover .btn-lanzar,
+    .card-wobkot:focus-visible .btn-lanzar {
       background: var(--purple);
       color: #ffffff;
     }
@@ -312,8 +376,8 @@
       background: rgba(255, 42, 133, 0.16);
       color: #ff9bc7;
     }
-
-    .card-relapse:hover .btn-lanzar {
+    .card-relapse:hover .btn-lanzar,
+    .card-relapse:focus-visible .btn-lanzar {
       background: var(--magenta);
       color: #ffffff;
     }
@@ -322,8 +386,8 @@
       background: rgba(255, 183, 3, 0.16);
       color: #ffd166;
     }
-
-    .card-gamerhack:hover .btn-lanzar {
+    .card-gamerhack:hover .btn-lanzar,
+    .card-gamerhack:focus-visible .btn-lanzar {
       background: var(--amber);
       color: #05080f;
     }
@@ -332,17 +396,16 @@
       background: rgba(0, 229, 160, 0.16);
       color: #82f9d2;
     }
-
-    .card-elnino:hover .btn-lanzar {
+    .card-elnino:hover .btn-lanzar,
+    .card-elnino:focus-visible .btn-lanzar {
       background: var(--emerald);
       color: #05080f;
     }
 
     .separador-consolas {
       height: 1px;
-      margin: 30px 0 32px;
+      margin: 28px 0 30px;
       background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.45), rgba(255, 42, 133, 0.45), transparent);
-      position: relative;
     }
 
     footer {
@@ -357,13 +420,23 @@
       color: var(--text-muted);
     }
 
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
     footer strong {
       color: var(--text-main);
     }
 
     @media (max-width: 560px) {
       .panel-principal {
-        padding: 28px 20px;
+        padding: 26px 18px;
       }
       .logo-img {
         width: 120px;
@@ -388,10 +461,14 @@
       <div>
         <span class="badge-estado">
           <span class="punto-activo"></span>
-          PS4 + PS5 WEBKIT HOST
+          PS4 + PS5 WEBKIT HOST · GITHUB PAGES
         </span>
       </div>
     </header>
+
+    <div class="aviso-uso" role="note">
+      <span><strong>Antes de ejecutar:</strong> todo está recompilado y servido desde este GitHub (sin depender de los sitios originales de los autores). Verifica el firmware exacto de tu consola, mantén bloqueadas las actualizaciones (DNS) y si el navegador se congela, limpia caché y cookies antes de reintentar.</span>
+    </div>
 
     <section class="bloque-consola" aria-label="Hosts PS4">
       <div class="encabezado-consola encabezado-ps4">
@@ -404,13 +481,16 @@
           <div>
             <div class="card-top">
               <div class="icono-box">WB</div>
-              <span class="tag-version">WOBKOT (PS4 FW 14.02)</span>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 9.00–14.02</span>
+                <span class="tag-tipo">Auto JB</span>
+              </div>
             </div>
-            <h3>Automatico - WobKot</h3>
-            <p>Inicia el proyecto WobKot desde tu host local con acceso rápido a su interfaz y recursos, el cual hará Jailbreak Automático en tu PS4, el más sencillo y rápido. (RECOMENDADO) Soporte para PS4 desde FW 9.00 a 14.02 (Más estable).</p>
+            <h3>Automático - WobKot</h3>
+            <p>Ejecución directa sin menú ni interfaz intermedia: al dar clic carga el código y libera el Jailbreak automáticamente en tu PS4.</p>
           </div>
           <div class="btn-lanzar">
-            <span>Abrir WobKot</span>
+            <span>Ejecutar WobKot</span>
             <span>&#10140;</span>
           </div>
         </a>
@@ -419,11 +499,13 @@
           <div>
             <div class="card-top">
               <div class="icono-box">GH</div>
-              <span class="tag-version">GAMERHACK (PS4) 5.05–14.02</span>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 5.05–14.02</span>
+              </div>
             </div>
             <h3>PS4 Exploit Host (GamerHack)</h3>
             <p>Host clásico por firmware con GoldHEN Multi FW (5.05 y 7.00–14.02), 5.05 v2.5, 6.72, 9.00 y opción para restaurar el host en la Guía del usuario.</p>
-            <p>Cache Offline Automatico.</p>
+            <p>Se guarda en caché automáticamente después de la primera liberación.</p>
           </div>
           <div class="btn-lanzar">
             <span>Abrir GamerHack</span>
@@ -435,10 +517,14 @@
           <div>
             <div class="card-top">
               <div class="icono-box">WK</div>
-              <span class="tag-version">WEBKITTY (PS4) FW 14.04</span>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 14.04</span>
+                <span class="tag-tipo">Avanzado</span>
+              </div>
             </div>
             <h3>WebKitty (Avanzado)</h3>
-            <p>Accede a tu host de WebKitty con todo listo para usar: GoldHEN, PS4HEN y nexHEN, además de VueJailbreak, Homebrew Store, Apollo Save Tool, Itemzflow, FileXplorer 2.0, payloads de Linux y herramientas avanzadas (añadido soporte para Firmware 14.04) Soporta cache para uso offline.</p>
+            <p>Incluye GoldHEN, PS4HEN y nexHEN, además de VueJailbreak, Homebrew Store, Apollo Save Tool, Itemzflow, FileXplorer 2.0, payloads de Linux y herramientas avanzadas (con soporte añadido para FW 14.04).</p>
+            <p>Soporta caché tras la carga inicial.</p>
           </div>
           <div class="btn-lanzar">
             <span>Abrir WebKitty</span>
@@ -461,10 +547,12 @@
           <div>
             <div class="card-top">
               <div class="icono-box">RL</div>
-              <span class="tag-version">RELAPSE (PS5) FW 7.00–13.60</span>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 7.00–13.60</span>
+              </div>
             </div>
             <h3>Relapse Exploit (PS5)</h3>
-            <p>Abre tu host local de Relapse Exploit para PS5 (firmwares 7.00 a 13.60), con acceso a su cargador, instalador y gestión de payloads desde el navegador.</p>
+            <p>Acceso directo a su cargador, instalador y gestión de payloads desde el navegador para PS5 (firmwares 7.00 a 13.60).</p>
           </div>
           <div class="btn-lanzar">
             <span>Abrir Relapse PS5</span>
@@ -476,10 +564,12 @@
           <div>
             <div class="card-top">
               <div class="icono-box">EN</div>
-              <span class="tag-version">ELNINO (PS5) FW 14.00,14.10,14,20,14.22,14.23</span>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 14.00, 14.10, 14.20, 14.22, 14.23</span>
+              </div>
             </div>
             <h3>ElNino Host (PS5)</h3>
-            <p>Accede al host ElNino para PS5 (firmwares 14.00 al 14.23) con carga directa de su interfaz y recursos.</p>
+            <p>Carga directa de su interfaz y recursos para PS5 (firmwares 14.00 al 14.23).</p>
           </div>
           <div class="btn-lanzar">
             <span>Abrir ElNino PS5</span>
@@ -490,9 +580,9 @@
     </section>
 
     <footer>
-      <span>Canal YouTube <strong>LaCuevaGeek2025</strong></span>
+      <span>YouTube: <a href="https://www.youtube.com/@LaCuevaGeek2025" target="_blank" rel="noopener noreferrer">LaCuevaGeek2025</a></span>
       <span>PS4 + PS5 WebKit Project</span>
-      <span>Xploit para consolas PS4/PS5 creado por LaCuevaGeek2025</span>
+      <span>Portal creado por <strong>El W-Gamer</strong></span>
     </footer>
   </main>
 
