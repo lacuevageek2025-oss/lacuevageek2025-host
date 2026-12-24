@@ -15,6 +15,7 @@
       --amber: #ffb703;
       --emerald: #00e5a0;
       --blue-dl: #38bdf8;
+      --indigo-util: #818cf8;
       --text-main: #f4f7fb;
       --text-muted: #94a3b8;
     }
@@ -181,6 +182,12 @@
       color: #7dd3fc;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .encabezado-utilidades h2 {
+      color: #c4b5fd;
+      background: linear-gradient(90deg, rgba(129, 140, 248, 0.18), rgba(157, 92, 255, 0.16));
+      border: 1px solid rgba(167, 139, 250, 0.4);
     }
 
     .linea-separadora {
@@ -379,6 +386,7 @@
       border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 700;
+      text-decoration: none;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -440,6 +448,243 @@
     .card-dl:focus-visible .btn-lanzar {
       background: var(--blue-dl);
       color: #05080f;
+    }
+
+    /* Sección llamativa y compacta de Utilidades */
+    .utilidades-hub {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(157, 92, 255, 0.16), transparent 48%),
+        radial-gradient(circle at 0% 100%, rgba(0, 242, 254, 0.1), transparent 45%),
+        rgba(12, 17, 29, 0.9);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .util-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .buscador-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      display: flex;
+      align-items: center;
+    }
+
+    .buscador-icono {
+      position: absolute;
+      left: 13px;
+      font-size: 0.9rem;
+      color: #a5b4fc;
+      pointer-events: none;
+    }
+
+    .buscador-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border-radius: 11px;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(6, 9, 16, 0.85);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .buscador-input::placeholder {
+      color: #7c8aa3;
+    }
+
+    .buscador-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.14);
+    }
+
+    .btn-limpiar {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-limpiar.visible {
+      display: inline-flex;
+    }
+
+    .btn-limpiar:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .util-contador {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid-utilidades {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .util-item {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      background: linear-gradient(150deg, rgba(24, 32, 52, 0.94), rgba(12, 17, 29, 0.96));
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      border-radius: 14px;
+      padding: 14px 15px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .util-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 242, 254, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .util-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .util-titulo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .util-icono-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e0e7ff;
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.28), rgba(0, 242, 254, 0.18));
+      border: 1px solid rgba(167, 139, 250, 0.45);
+    }
+
+    .util-titulo-wrap h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .util-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .util-chip-apk {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #a5f3fc;
+      background: rgba(0, 242, 254, 0.12);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      flex-shrink: 0;
+    }
+
+    .util-desc {
+      font-size: 0.81rem;
+      color: #9fb0c7;
+      line-height: 1.4;
+    }
+
+    .util-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .util-btn-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #050914;
+      background: linear-gradient(90deg, var(--cyan), #a5b4fc);
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .util-btn-dl:hover,
+    .util-btn-dl:focus-visible {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .util-btn-update {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fef08a;
+      background: rgba(255, 183, 3, 0.14);
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .util-btn-update:hover,
+    .util-btn-update:focus-visible {
+      background: var(--amber);
+      color: #050914;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .util-vacio {
+      text-align: center;
+      padding: 20px 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      margin-top: 10px;
     }
 
     .separador-consolas {
@@ -685,6 +930,65 @@
       </div>
     </section>
 
+    <div class="separador-consolas" role="separator" aria-label="Separador hacia Descargas de Utilidades"></div>
+
+    <section class="bloque-consola" aria-label="Descargas de utilidades">
+      <div class="encabezado-consola encabezado-utilidades">
+        <h2>Descargas · Utilidades &amp; Updates</h2>
+        <div class="linea-separadora"></div>
+      </div>
+
+      <div class="utilidades-hub">
+        <div class="util-toolbar">
+          <div class="buscador-wrap">
+            <span class="buscador-icono" aria-hidden="true">&#128269;</span>
+            <input
+              type="search"
+              id="buscar-utilidades"
+              class="buscador-input"
+              placeholder="Buscar herramienta, APK, plataforma o update..."
+              aria-label="Buscar herramientas de utilidad"
+              autocomplete="off"
+            >
+            <button type="button" id="limpiar-busqueda" class="btn-limpiar" aria-label="Limpiar búsqueda">&times;</button>
+          </div>
+          <span class="util-contador" id="contador-utilidades">1 herramienta</span>
+        </div>
+
+        <div class="grid-utilidades" id="lista-utilidades">
+          <article class="util-item" data-search="relapse jailbreak tool android lenonart apk update relapse_x">
+            <div class="util-head">
+              <div class="util-titulo-wrap">
+                <span class="util-icono-sm">RJ</span>
+                <div>
+                  <h3>Relapse Jailbreak Tool</h3>
+                  <div class="util-meta">Android · LenonART</div>
+                </div>
+              </div>
+              <span class="util-chip-apk">APK</span>
+            </div>
+
+            <p class="util-desc">Utilidad Android para Relapse Jailbreak. Descarga la compilación base o su actualización más reciente.</p>
+
+            <div class="util-acciones">
+              <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/Relapse-LenonART.apk" class="util-btn-dl" download>
+                <span>&#11015;</span>
+                <span>Relapse-LenonART.apk</span>
+              </a>
+              <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/Relapse_X_LenonART%20(update).apk" class="util-btn-update" download>
+                <span>&#9889;</span>
+                <span>Update APK</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="util-vacio" id="sin-resultados-utilidades" hidden>
+          No hay herramientas que coincidan con tu búsqueda.
+        </div>
+      </div>
+    </section>
+
     <footer>
       <span>YouTube: <a href="https://www.youtube.com/@LaCuevaGeek2025" target="_blank" rel="noopener noreferrer">LaCuevaGeek2025</a></span>
       <span>PS4 + PS5 WebKit Project</span>
@@ -697,28 +1001,63 @@
       const estadoEl = document.getElementById('estado-cache');
       if (!('serviceWorker' in navigator)) {
         if (estadoEl) estadoEl.textContent = 'Caché por navegador estándar (sin Service Worker).';
-        return;
+      } else {
+        window.addEventListener('load', async () => {
+          try {
+            const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+            const actualizarEstado = () => {
+              if (!estadoEl) return;
+              if (!navigator.onLine) {
+                estadoEl.innerHTML = '<span class="ok">Modo offline activo</span> · Sirviendo desde caché local del navegador';
+              } else if (reg.active) {
+                estadoEl.innerHTML = '<span class="ok">Caché lista</span> · Los recursos cargados quedan disponibles sin conexión';
+              }
+            };
+
+            actualizarEstado();
+            window.addEventListener('online', actualizarEstado);
+            window.addEventListener('offline', actualizarEstado);
+          } catch (err) {
+            if (estadoEl) estadoEl.textContent = 'No se pudo activar el Service Worker en este navegador.';
+          }
+        });
       }
 
-      window.addEventListener('load', async () => {
-        try {
-          const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-          const actualizarEstado = () => {
-            if (!estadoEl) return;
-            if (!navigator.onLine) {
-              estadoEl.innerHTML = '<span class="ok">Modo offline activo</span> · Sirviendo desde caché local del navegador';
-            } else if (reg.active) {
-              estadoEl.innerHTML = '<span class="ok">Caché lista</span> · Los recursos cargados quedan disponibles sin conexión';
-            }
-          };
+      const input = document.getElementById('buscar-utilidades');
+      const btnLimpiar = document.getElementById('limpiar-busqueda');
+      const contador = document.getElementById('contador-utilidades');
+      const vacio = document.getElementById('sin-resultados-utilidades');
+      const items = Array.from(document.querySelectorAll('#lista-utilidades .util-item'));
 
-          actualizarEstado();
-          window.addEventListener('online', actualizarEstado);
-          window.addEventListener('offline', actualizarEstado);
-        } catch (err) {
-          if (estadoEl) estadoEl.textContent = 'No se pudo activar el Service Worker en este navegador.';
+      const filtrarUtilidades = () => {
+        const q = (input ? input.value : '').trim().toLowerCase();
+        let visibles = 0;
+
+        items.forEach((item) => {
+          const texto = (item.dataset.search || '') + ' ' + item.textContent.toLowerCase();
+          const coincide = !q || texto.includes(q);
+          item.style.display = coincide ? '' : 'none';
+          if (coincide) visibles += 1;
+        });
+
+        if (btnLimpiar) btnLimpiar.classList.toggle('visible', q.length > 0);
+        if (contador) {
+          contador.textContent = visibles === 1 ? '1 herramienta' : `${visibles} herramientas`;
         }
-      });
+        if (vacio) vacio.hidden = visibles > 0;
+      };
+
+      if (input) {
+        input.addEventListener('input', filtrarUtilidades);
+      }
+      if (btnLimpiar && input) {
+        btnLimpiar.addEventListener('click', () => {
+          input.value = '';
+          filtrarUtilidades();
+          input.focus();
+        });
+      }
+      filtrarUtilidades();
     })();
   </script>
 </body>
