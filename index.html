@@ -14,6 +14,7 @@
       --magenta: #ff2a85;
       --amber: #ffb703;
       --emerald: #00e5a0;
+      --blue-dl: #38bdf8;
       --text-main: #f4f7fb;
       --text-muted: #94a3b8;
     }
@@ -176,6 +177,12 @@
       border: 1px solid rgba(255, 42, 133, 0.3);
     }
 
+    .encabezado-descargas h2 {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
     .linea-separadora {
       flex: 1;
       height: 1px;
@@ -237,6 +244,12 @@
       box-shadow: 0 14px 32px rgba(0, 229, 160, 0.22);
     }
 
+    .card-dl:hover,
+    .card-dl:focus-visible {
+      border-color: var(--blue-dl);
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.22);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -287,6 +300,12 @@
       border: 1px solid rgba(0, 229, 160, 0.35);
     }
 
+    .card-dl .icono-box {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
     .tags-wrap {
       display: flex;
       flex-direction: column;
@@ -327,6 +346,12 @@
       color: var(--cyan);
       border-color: rgba(0, 242, 254, 0.35);
       background: rgba(0, 242, 254, 0.08);
+    }
+
+    .card-dl .tag-tipo {
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
     }
 
     .card h3 {
@@ -404,6 +429,16 @@
     .card-elnino:hover .btn-lanzar,
     .card-elnino:focus-visible .btn-lanzar {
       background: var(--emerald);
+      color: #05080f;
+    }
+
+    .card-dl .btn-lanzar {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+    }
+    .card-dl:hover .btn-lanzar,
+    .card-dl:focus-visible .btn-lanzar {
+      background: var(--blue-dl);
       color: #05080f;
     }
 
@@ -580,6 +615,71 @@
           <div class="btn-lanzar">
             <span>Abrir ElNino PS5</span>
             <span>&#10140;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="separador-consolas" role="separator" aria-label="Separador hacia Descargas"></div>
+
+    <section class="bloque-consola" aria-label="Descargas">
+      <div class="encabezado-consola encabezado-descargas">
+        <h2>Descargas · nanoDNS</h2>
+        <div class="linea-separadora"></div>
+      </div>
+
+      <div class="grid-proyectos">
+        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanoDNS-Desktop-0.2.1-windows-x64/nanoDNS-Desktop-0.2.1-windows-x64.zip" class="card card-dl" download>
+          <div>
+            <div class="card-top">
+              <div class="icono-box">PC</div>
+              <div class="tags-wrap">
+                <span class="tag-version">v0.2.1 · x64</span>
+                <span class="tag-tipo">.ZIP</span>
+              </div>
+            </div>
+            <h3>nanoDNS Desktop</h3>
+            <p>Versión para Windows 64-bit. Permite levantar tu servidor DNS local para bloquear actualizaciones en PS4 y PS5.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Descargar para Windows</span>
+            <span>&#11015;</span>
+          </div>
+        </a>
+
+        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanodns-ps4.elf" class="card card-dl" download>
+          <div>
+            <div class="card-top">
+              <div class="icono-box">P4</div>
+              <div class="tags-wrap">
+                <span class="tag-version">PS4 Payload</span>
+                <span class="tag-tipo">.ELF</span>
+              </div>
+            </div>
+            <h3>nanoDNS PS4</h3>
+            <p>Payload ELF para ejecutar el servicio nanoDNS directamente en tu consola PlayStation 4.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Descargar nanodns-ps4.elf</span>
+            <span>&#11015;</span>
+          </div>
+        </a>
+
+        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanodns-PS5.elf" class="card card-dl" download>
+          <div>
+            <div class="card-top">
+              <div class="icono-box">P5</div>
+              <div class="tags-wrap">
+                <span class="tag-version">PS5 Payload</span>
+                <span class="tag-tipo">.ELF</span>
+              </div>
+            </div>
+            <h3>nanoDNS PS5</h3>
+            <p>Payload ELF para ejecutar el servicio nanoDNS directamente en tu consola PlayStation 5.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Descargar nanodns-PS5.elf</span>
+            <span>&#11015;</span>
           </div>
         </a>
       </div>
