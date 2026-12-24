@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaCuevaGeek2025 | PS4 & PS5 WebKit + WobKot Host</title>
+  <style>
+    :root {
+      --bg-dark: #06080d;
+      --bg-card: rgba(16, 22, 36, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --cyan: #00f2fe;
+      --purple: #9d5cff;
+      --magenta: #ff2a85;
+      --amber: #ffb703;
+      --emerald: #00e5a0;
+      --blue-dl: #38bdf8;
+      --indigo-util: #818cf8;
+      --text-main: #f4f7fb;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 242, 254, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(157, 92, 255, 0.16) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .panel-principal {
+      width: 100%;
+      max-width: 980px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 38px 32px 28px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-principal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta), var(--amber), var(--emerald));
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo-img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 0 18px rgba(0, 242, 254, 0.35)) drop-shadow(0 0 28px rgba(157, 92, 255, 0.25));
+      transition: transform 0.25s ease;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.04);
+    }
+
+    .titulo-canal {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ffffff 10%, var(--cyan) 55%, #c59fff 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .badge-estado {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 242, 254, 0.08);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      margin-top: 10px;
+    }
+
+    .punto-activo {
+      width: 8px;
+      height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .cache-bar {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cache-bar span.ok {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .aviso-uso {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255, 183, 3, 0.08);
+      border: 1px solid rgba(255, 183, 3, 0.25);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .aviso-uso strong {
+      color: #ffd166;
+    }
+
+    .bloque-consola {
+      margin-bottom: 28px;
+    }
+
+    .encabezado-consola {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .encabezado-consola h2 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .encabezado-ps4 h2 {
+      color: var(--cyan);
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.28);
+    }
+
+    .encabezado-ps5 h2 {
+      color: #ff8dc2;
+      background: rgba(255, 42, 133, 0.12);
+      border: 1px solid rgba(255, 42, 133, 0.3);
+    }
+
+    .encabezado-descargas h2 {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .encabezado-utilidades h2 {
+      color: #c4b5fd;
+      background: linear-gradient(90deg, rgba(129, 140, 248, 0.18), rgba(157, 92, 255, 0.16));
+      border: 1px solid rgba(167, 139, 250, 0.4);
+    }
+
+    .linea-separadora {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent);
+    }
+
+    .grid-proyectos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, rgba(25, 34, 54, 0.92), rgba(13, 18, 30, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 24px 22px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      outline: none;
+    }
+
+    .card-webkitty:hover,
+    .card-webkitty:focus-visible {
+      border-color: var(--cyan);
+      box-shadow: 0 14px 32px rgba(0, 242, 254, 0.2);
+    }
+
+    .card-wobkot:hover,
+    .card-wobkot:focus-visible {
+      border-color: #c59fff;
+      box-shadow: 0 14px 32px rgba(157, 92, 255, 0.25);
+    }
+
+    .card-relapse:hover,
+    .card-relapse:focus-visible {
+      border-color: var(--magenta);
+      box-shadow: 0 14px 32px rgba(255, 42, 133, 0.24);
+    }
+
+    .card-gamerhack:hover,
+    .card-gamerhack:focus-visible {
+      border-color: var(--amber);
+      box-shadow: 0 14px 32px rgba(255, 183, 3, 0.22);
+    }
+
+    .card-elnino:hover,
+    .card-elnino:focus-visible {
+      border-color: var(--emerald);
+      box-shadow: 0 14px 32px rgba(0, 229, 160, 0.22);
+    }
+
+    .card-dl:hover,
+    .card-dl:focus-visible {
+      border-color: var(--blue-dl);
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.22);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .icono-box {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .card-webkitty .icono-box {
+      background: rgba(0, 242, 254, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+    }
+
+    .card-wobkot .icono-box {
+      background: rgba(197, 159, 255, 0.14);
+      color: #c59fff;
+      border: 1px solid rgba(197, 159, 255, 0.35);
+    }
+
+    .card-relapse .icono-box {
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff79b4;
+      border: 1px solid rgba(255, 42, 133, 0.35);
+    }
+
+    .card-gamerhack .icono-box {
+      background: rgba(255, 183, 3, 0.14);
+      color: #ffd166;
+      border: 1px solid rgba(255, 183, 3, 0.35);
+    }
+
+    .card-elnino .icono-box {
+      background: rgba(0, 229, 160, 0.14);
+      color: #66f7c8;
+      border: 1px solid rgba(0, 229, 160, 0.35);
+    }
+
+    .card-dl .icono-box {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .tag-version {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      text-align: right;
+    }
+
+    .tag-tipo {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .card-wobkot .tag-tipo {
+      color: #d7beff;
+      border-color: rgba(197, 159, 255, 0.4);
+      background: rgba(157, 92, 255, 0.12);
+    }
+
+    .card-webkitty .tag-tipo {
+      color: var(--cyan);
+      border-color: rgba(0, 242, 254, 0.35);
+      background: rgba(0, 242, 254, 0.08);
+    }
+
+    .card-dl .tag-tipo {
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .card p + p {
+      margin-top: -10px;
+    }
+
+    .btn-lanzar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .card-webkitty .btn-lanzar {
+      background: rgba(0, 242, 254, 0.14);
+      color: var(--cyan);
+    }
+    .card-webkitty:hover .btn-lanzar,
+    .card-webkitty:focus-visible .btn-lanzar {
+      background: var(--cyan);
+      color: #05080f;
+    }
+
+    .card-wobkot .btn-lanzar {
+      background: rgba(197, 159, 255, 0.16);
+      color: #d7beff;
+    }
+    .card-wobkot:hover .btn-lanzar,
+    .card-wobkot:focus-visible .btn-lanzar {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .card-relapse .btn-lanzar {
+      background: rgba(255, 42, 133, 0.16);
+      color: #ff9bc7;
+    }
+    .card-relapse:hover .btn-lanzar,
+    .card-relapse:focus-visible .btn-lanzar {
+      background: var(--magenta);
+      color: #ffffff;
+    }
+
+    .card-gamerhack .btn-lanzar {
+      background: rgba(255, 183, 3, 0.16);
+      color: #ffd166;
+    }
+    .card-gamerhack:hover .btn-lanzar,
+    .card-gamerhack:focus-visible .btn-lanzar {
+      background: var(--amber);
+      color: #05080f;
+    }
+
+    .card-elnino .btn-lanzar {
+      background: rgba(0, 229, 160, 0.16);
+      color: #82f9d2;
+    }
+    .card-elnino:hover .btn-lanzar,
+    .card-elnino:focus-visible .btn-lanzar {
+      background: var(--emerald);
+      color: #05080f;
+    }
+
+    .card-dl .btn-lanzar {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+    }
+    .card-dl:hover .btn-lanzar,
+    .card-dl:focus-visible .btn-lanzar {
+      background: var(--blue-dl);
+      color: #05080f;
+    }
+
+    /* Sección llamativa y compacta de Utilidades */
+    .utilidades-hub {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(157, 92, 255, 0.16), transparent 48%),
+        radial-gradient(circle at 0% 100%, rgba(0, 242, 254, 0.1), transparent 45%),
+        rgba(12, 17, 29, 0.9);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .util-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .buscador-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      display: flex;
+      align-items: center;
+    }
+
+    .buscador-icono {
+      position: absolute;
+      left: 13px;
+      font-size: 0.9rem;
+      color: #a5b4fc;
+      pointer-events: none;
+    }
+
+    .buscador-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border-radius: 11px;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(6, 9, 16, 0.85);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .buscador-input::placeholder {
+      color: #7c8aa3;
+    }
+
+    .buscador-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.14);
+    }
+
+    .btn-limpiar {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-limpiar.visible {
+      display: inline-flex;
+    }
+
+    .btn-limpiar:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .util-contador {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid-utilidades {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .util-item {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      background: linear-gradient(150deg, rgba(24, 32, 52, 0.94), rgba(12, 17, 29, 0.96));
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      border-radius: 14px;
+      padding: 14px 15px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .util-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 242, 254, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .util-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .util-titulo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .util-icono-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e0e7ff;
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.28), rgba(0, 242, 254, 0.18));
+      border: 1px solid rgba(167, 139, 250, 0.45);
+    }
+
+    .util-icono-gold {
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(255, 183, 3, 0.3), rgba(245, 158, 11, 0.18));
+      border-color: rgba(255, 183, 3, 0.5);
+    }
+
+    .util-icono-emerald {
+      color: #a7f3d0;
+      background: linear-gradient(135deg, rgba(0, 229, 160, 0.28), rgba(56, 189, 248, 0.18));
+      border-color: rgba(0, 229, 160, 0.48);
+    }
+
+    .util-icono-cyan {
+      color: #a5f3fc;
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.26), rgba(129, 140, 248, 0.2));
+      border-color: rgba(0, 242, 254, 0.45);
+    }
+
+    .util-titulo-wrap h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .util-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .util-chip-apk {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #a5f3fc;
+      background: rgba(0, 242, 254, 0.12);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      flex-shrink: 0;
+    }
+
+    .util-chip-gold {
+      color: #fde68a;
+      background: rgba(255, 183, 3, 0.14);
+      border-color: rgba(255, 183, 3, 0.42);
+    }
+
+    .util-chip-emerald {
+      color: #a7f3d0;
+      background: rgba(0, 229, 160, 0.14);
+      border-color: rgba(0, 229, 160, 0.42);
+    }
+
+    .util-desc {
+      font-size: 0.81rem;
+      color: #9fb0c7;
+      line-height: 1.4;
+    }
+
+    .util-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .util-btn-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #050914;
+      background: linear-gradient(90deg, var(--cyan), #a5b4fc);
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .util-btn-dl:hover,
+    .util-btn-dl:focus-visible {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .util-btn-update {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fef08a;
+      background: rgba(255, 183, 3, 0.14);
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .util-btn-update:hover,
+    .util-btn-update:focus-visible {
+      background: var(--amber);
+      color: #050914;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .util-vacio {
+      text-align: center;
+      padding: 20px 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .separador-consolas {
+      height: 1px;
+      margin: 28px 0 30px;
+      background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.45), rgba(255, 42, 133, 0.45), transparent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer strong {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 560px) {
+      .panel-principal {
+        padding: 26px 18px;
+      }
+      .logo-img {
+        width: 120px;
+        height: 120px;
+      }
+      .titulo-canal {
+        font-size: 1.55rem;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="panel-principal">
+    <header>
+      <img src="./Logo.png" alt="Logo LaCuevaGeek2025" class="logo-img">
+      <h1 class="titulo-canal">LaCuevaGeek2025</h1>
+      <div>
+        <span class="badge-estado">
+          <span class="punto-activo"></span>
+          PS4 + PS5 WEBKIT HOST · GITHUB PAGES
+        </span>
+      </div>
+      <div class="cache-bar" id="estado-cache">Preparando caché offline...</div>
+    </header>
+
+    <div class="aviso-uso" role="note">
+      <span><strong>Antes de ejecutar:</strong> todo está recompilado y servido desde este GitHub (sin depender de los sitios originales de los autores). Verifica el firmware exacto de tu consola, mantén bloqueadas las actualizaciones (DNS) y si el navegador se congela, limpia caché y cookies antes de reintentar.</span>
+    </div>
+
+    <section class="bloque-consola" aria-label="Hosts PS4">
+      <div class="encabezado-consola encabezado-ps4">
+        <h2>PS4 Hosts</h2>
+        <div class="linea-separadora"></div>
+      </div>
+
+      <div class="grid-proyectos">
+        <a href="./WobKot/wobkot-main/index.html" class="card card-wobkot">
+          <div>
+            <div class="card-top">
+              <div class="icono-box">WB</div>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 9.00–14.02</span>
+                <span class="tag-tipo">Auto JB</span>
+              </div>
+            </div>
+            <h3>Automático - WobKot</h3>
+            <p>Ejecución directa sin menú ni interfaz intermedia: al dar clic carga el código y libera el Jailbreak automáticamente en tu PS4.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Ejecutar WobKot</span>
+            <span>&#10140;</span>
+          </div>
+        </a>
+
+        <a href="./GamerHack.github.io-main/index.html" class="card card-gamerhack">
+          <div>
+            <div class="card-top">
+              <div class="icono-box">GH</div>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 5.05–14.02</span>
+              </div>
+            </div>
+            <h3>PS4 Exploit Host (GamerHack)</h3>
+            <p>Host clásico por firmware con GoldHEN Multi FW (5.05 y 7.00–14.02), 5.05 v2.5, 6.72, 9.00 y opción para restaurar el host en la Guía del usuario.</p>
+            <p>Se guarda en caché automáticamente después de la primera liberación.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Abrir GamerHack</span>
+            <span>&#10140;</span>
+          </div>
+        </a>
+
+        <a href="./WebKitty/WebKitty-main/index.html" class="card card-webkitty">
+          <div>
+            <div class="card-top">
+              <div class="icono-box">WK</div>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 14.04</span>
+                <span class="tag-tipo">Avanzado</span>
+              </div>
+            </div>
+            <h3>WebKitty (Avanzado)</h3>
+            <p>Incluye GoldHEN, PS4HEN y nexHEN, además de VueJailbreak, Homebrew Store, Apollo Save Tool, Itemzflow, FileXplorer 2.0, payloads de Linux y herramientas avanzadas (con soporte añadido para FW 14.04).</p>
+            <p>Soporta caché tras la carga inicial.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Abrir WebKitty</span>
+            <span>&#10140;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="separador-consolas" role="separator" aria-label="Separador entre PS4 y PS5"></div>
+
+    <section class="bloque-consola" aria-label="Hosts PS5">
+      <div class="encabezado-consola encabezado-ps5">
+        <h2>PS5 Hosts</h2>
+        <div class="linea-separadora"></div>
+      </div>
+
+      <div class="grid-proyectos">
+        <a href="./Relapse%20Exploit%20main%20(PS5)%20Supported%20firmware%207.00%20through%2013.60/index.html" class="card card-relapse">
+          <div>
+            <div class="card-top">
+              <div class="icono-box">RL</div>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 7.00–13.60</span>
+              </div>
+            </div>
+            <h3>Relapse Exploit (PS5)</h3>
+            <p>Acceso directo a su cargador, instalador y gestión de payloads desde el navegador para PS5 (firmwares 7.00 a 13.60).</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Abrir Relapse PS5</span>
+            <span>&#10140;</span>
+          </div>
+        </a>
+
+        <a href="./PS5%20Host-Elnino%20%28FW%2014.22%20%26%2014.23%29/elnino-main/index.html" class="card card-elnino">
+          <div>
+            <div class="card-top">
+              <div class="icono-box">EN</div>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 14.00, 14.10, 14.20, 14.22, 14.23</span>
+              </div>
+            </div>
+            <h3>ElNino Host (PS5)</h3>
+            <p>Carga directa de su interfaz y recursos para PS5 (firmwares 14.00 al 14.23).</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Abrir ElNino PS5</span>
+            <span>&#10140;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="separador-consolas" role="separator" aria-label="Separador hacia Descargas"></div>
+
+    <section class="bloque-consola" aria-label="Descargas">
+      <div class="encabezado-consola encabezado-descargas">
+        <h2>Descargas · nanoDNS</h2>
+        <div class="linea-separadora"></div>
+      </div>
+
+      <div class="grid-proyectos">
+        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanoDNS-Desktop-0.2.1-windows-x64/nanoDNS-Desktop-0.2.1-windows-x64.zip" class="card card-dl" download>
+          <div>
+            <div class="card-top">
+              <div class="icono-box">PC</div>
+              <div class="tags-wrap">
+                <span class="tag-version">v0.2.1 · x64</span>
+                <span class="tag-tipo">.ZIP</span>
+              </div>
+            </div>
+            <h3>nanoDNS Desktop</h3>
+            <p>Versión para Windows 64-bit. Permite levantar tu servidor DNS local para bloquear actualizaciones en PS4 y PS5.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Descargar para Windows</span>
+            <span>&#11015;</span>
+          </div>
+        </a>
+
+        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanodns-ps4.elf" class="card card-dl" download>
+          <div>
+            <div class="card-top">
+              <div class="icono-box">P4</div>
+              <div class="tags-wrap">
+                <span class="tag-version">PS4 Payload</span>
+                <span class="tag-tipo">.ELF</span>
+              </div>
+            </div>
+            <h3>nanoDNS PS4</h3>
+            <p>Payload ELF para ejecutar el servicio nanoDNS directamente en tu consola PlayStation 4.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Descargar nanodns-ps4.elf</span>
+            <span>&#11015;</span>
+          </div>
+        </a>
+
+        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanodns-PS5.elf" class="card card-dl" download>
+          <div>
+            <div class="card-top">
+              <div class="icono-box">P5</div>
+              <div class="tags-wrap">
+                <span class="tag-version">PS5 Payload</span>
+                <span class="tag-tipo">.ELF</span>
+              </div>
+            </div>
+            <h3>nanoDNS PS5</h3>
+            <p>Payload ELF para ejecutar el servicio nanoDNS directamente en tu consola PlayStation 5.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Descargar nanodns-PS5.elf</span>
+            <span>&#11015;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="separador-consolas" role="separator" aria-label="Separador hacia Descargas de Utilidades"></div>
+
+    <section class="bloque-consola" aria-label="Descargas de utilidades">
+      <div class="encabezado-consola encabezado-utilidades">
+        <h2>Descargas · Utilidades &amp; Updates</h2>
+        <div class="linea-separadora"></div>
+      </div>
+
+      <div class="utilidades-hub">
+        <div class="util-toolbar">
+          <div class="buscador-wrap">
+            <span class="buscador-icono" aria-hidden="true">&#128269;</span>
+            <input
+              type="search"
+              id="buscar-utilidades"
+              class="buscador-input"
+              placeholder="Buscar herramienta, APK, plataforma o update..."
+              aria-label="Buscar herramientas de utilidad"
+              autocomplete="off"
+            >
+            <button type="button" id="limpiar-busqueda" class="btn-limpiar" aria-label="Limpiar búsqueda">&times;</button>
+          </div>
+          <span class="util-contador" id="contador-utilidades">4 herramientas</span>
+        </div>
+
+        <div class="grid-utilidades" id="lista-utilidades">
+          <article class="util-item" data-search="relapse jailbreak tool android lenonart apk update relapse_x">
+            <div class="util-head">
+              <div class="util-titulo-wrap">
+                <span class="util-icono-sm">RJ</span>
+                <div>
+                  <h3>Relapse Jailbreak Tool</h3>
+                  <div class="util-meta">Android · LenonART</div>
+                </div>
+              </div>
+              <span class="util-chip-apk">APK</span>
+            </div>
+
+            <p class="util-desc">Utilidad Android para Relapse Jailbreak. Descarga la compilación base o su actualización más reciente.</p>
+
+            <div class="util-acciones">
+              <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/Relapse-LenonART.apk" class="util-btn-dl" download>
+                <span>&#11015;</span>
+                <span>Relapse-LenonART.apk</span>
+              </a>
+              <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/Relapse_X_LenonART%20(update).apk" class="util-btn-update" download>
+                <span>&#9889;</span>
+                <span>Update APK</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="util-item" data-search="goldhen ps4 v2.4b19 ultima version payload 7z homebrew">
+            <div class="util-head">
+              <div class="util-titulo-wrap">
+                <span class="util-icono-sm util-icono-gold">GH</span>
+                <div>
+                  <h3>GoldHEN v2.4b19</h3>
+                  <div class="util-meta">PS4 · Última versión</div>
+                </div>
+              </div>
+              <span class="util-chip-apk util-chip-gold">.7Z</span>
+            </div>
+
+            <p class="util-desc">Última versión de GoldHEN para PlayStation 4 empaquetada en archivo 7z listo para extraer.</p>
+
+            <div class="util-acciones">
+              <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/GoldHEN_v2.4b19.7z" class="util-btn-dl" download>
+                <span>&#11015;</span>
+                <span>GoldHEN_v2.4b19.7z</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="util-item" data-search="direct package installer dpi windows x64 exe pkg ps4 ps5 lacuevageek2025">
+            <div class="util-head">
+              <div class="util-titulo-wrap">
+                <span class="util-icono-sm util-icono-emerald">DP</span>
+                <div>
+                  <h3>Direct Package Installer</h3>
+                  <div class="util-meta">Windows x64 · DPI</div>
+                </div>
+              </div>
+              <span class="util-chip-apk util-chip-emerald">.EXE</span>
+            </div>
+
+            <p class="util-desc">Herramienta para Windows 64-bit que permite enviar e instalar paquetes (PKG) de forma directa en tu consola.</p>
+
+            <div class="util-acciones">
+              <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/Direct%20Package%20Installer%20(DPI)%20Windows-X64%20(LaCuevaGeek2025).exe" class="util-btn-dl" download>
+                <span>&#11015;</span>
+                <span>Descargar DPI (.exe)</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="util-item" data-search="direct package installer android arm64 signed apk pkg red lan movil">
+            <div class="util-head">
+              <div class="util-titulo-wrap">
+                <span class="util-icono-sm util-icono-cyan">A64</span>
+                <div>
+                  <h3>Direct Package Installer</h3>
+                  <div class="util-meta">Android ARM64 · Signed</div>
+                </div>
+              </div>
+              <span class="util-chip-apk">APK</span>
+            </div>
+
+            <p class="util-desc">Envía e instala paquetes PKG desde tu celular Android ARM64 por red local sin depender de PC.</p>
+
+            <div class="util-acciones">
+              <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/DirectPackageInstaller-Android%20ARM64-Signed.apk" class="util-btn-dl" download>
+                <span>&#11015;</span>
+                <span>Descargar ARM64 APK</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="util-vacio" id="sin-resultados-utilidades" hidden>
+          No hay herramientas que coincidan con tu búsqueda.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>YouTube: <a href="https://www.youtube.com/@LaCuevaGeek2025" target="_blank" rel="noopener noreferrer">LaCuevaGeek2025</a></span>
+      <span>PS4 + PS5 WebKit Project</span>
+      <span>Portal creado por <strong>El W-Gamer</strong></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const estadoEl = document.getElementById('estado-cache');
+      if (!('serviceWorker' in navigator)) {
+        if (estadoEl) estadoEl.textContent = 'Caché por navegador estándar (sin Service Worker).';
+      } else {
+        window.addEventListener('load', async () => {
+          try {
+            const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+            const actualizarEstado = () => {
+              if (!estadoEl) return;
+              if (!navigator.onLine) {
+                estadoEl.innerHTML = '<span class="ok">Modo offline activo</span> · Sirviendo desde caché local del navegador';
+              } else if (reg.active) {
+                estadoEl.innerHTML = '<span class="ok">Caché lista</span> · Los recursos cargados quedan disponibles sin conexión';
+              }
+            };
+
+            actualizarEstado();
+            window.addEventListener('online', actualizarEstado);
+            window.addEventListener('offline', actualizarEstado);
+          } catch (err) {
+            if (estadoEl) estadoEl.textContent = 'No se pudo activar el Service Worker en este navegador.';
+          }
+        });
+      }
+
+      const input = document.getElementById('buscar-utilidades');
+      const btnLimpiar = document.getElementById('limpiar-busqueda');
+      const contador = document.getElementById('contador-utilidades');
+      const vacio = document.getElementById('sin-resultados-utilidades');
+      const items = Array.from(document.querySelectorAll('#lista-utilidades .util-item'));
+
+      const filtrarUtilidades = () => {
+        const q = (input ? input.value : '').trim().toLowerCase();
+        let visibles = 0;
+
+        items.forEach((item) => {
+          const texto = (item.dataset.search || '') + ' ' + item.textContent.toLowerCase();
+          const coincide = !q || texto.includes(q);
+          item.style.display = coincide ? '' : 'none';
+          if (coincide) visibles += 1;
+        });
+
+        if (btnLimpiar) btnLimpiar.classList.toggle('visible', q.length > 0);
+        if (contador) {
+          contador.textContent = visibles === 1 ? '1 herramienta' : `${visibles} herramientas`;
+        }
+        if (vacio) vacio.hidden = visibles > 0;
+      };
+
+      if (input) {
+        input.addEventListener('input', filtrarUtilidades);
+      }
+      if (btnLimpiar && input) {
+        btnLimpiar.addEventListener('click', () => {
+          input.value = '';
+          filtrarUtilidades();
+          input.focus();
+        });
+      }
+      filtrarUtilidades();
+    })();
+  </script>
+</body>
+</html>
