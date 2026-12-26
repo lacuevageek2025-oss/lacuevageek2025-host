@@ -29,7 +29,22 @@ window.onunhandledrejection = function (event) {
 const LOAD_TIMEOUT_MS = 15000;
 const CACHE_TAG = String(Date.now());
 
+// Base URL for the rest of the src/ chain. Derived from where main.js itself
+// was loaded from, so if index.html fell back to the GitHub Pages copy of
+// main.js, its dependencies are pulled from the same origin rather than from
+// the (possibly broken) host the page is served on.
+const CHAIN_BASE = (function () {
+  const self = document.currentScript && document.currentScript.src;
+  // Strip the trailing "src/main.js" (and any query string) to get the root
+  // that contains the src/ directory.
+  const m = self && self.match(/^(.*\/)src\/main\.js(?:\?.*)?$/);
+  return m ? m[1] : '';
+})();
+
 function load_script(src) {
+  if (CHAIN_BASE && src.indexOf('://') === -1) {
+    src = CHAIN_BASE + src;
+  }
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     const timer = setTimeout(() => {
@@ -121,6 +136,28 @@ async function main() {
 
   show_success();
   logger.info(`pid = ${result.verdict}`);
+
+  // Chain is done and elfldr is up on 127.0.0.1:9021. Auto-load the Payload
+  // Manager the same way the working button does: a TOP-LEVEL NAVIGATION to
+  // elfldr's ?uri endpoint (NOT XHR -- a navigation to http://127.0.0.1 is not
+  // mixed-content-blocked, so this works from https/GitHub too). elfldr
+  // downloads + spawns pldmgr itself. We wait a moment so elfldr has bound 9021.
+  try {
+    // NOTE: must be an UNCOMPRESSED host. GitHub Pages (and many CDNs) gzip
+    // this .elf (Content-Encoding: gzip), which elfldr's sceHttp fetch cannot
+    // handle -- it mallocs Content-Length (the COMPRESSED size) and reads gzip
+    // bytes, so the ELF is corrupt/truncated. raw.githubusercontent.com serves
+    // it raw: application/octet-stream, real Content-Length, no gzip, 200 direct
+    // (no redirect). Change the owner/repo/branch here if you fork or rename.
+    const pmUrl = 'https://raw.githubusercontent.com/BreadJS/elnino/main/payloads/pldmgr_v0.6.6.elf';
+    const dest = 'http://127.0.0.1:9021/?uri=' + encodeURIComponent(pmUrl);
+    logger.info('');
+    logger.info('=== Jailbreak complete — loading PS5 Payload Manager v0.6.6 now… ===');
+    logger.info(`via elfldr: ${dest}`);
+    setTimeout(() => { try { window.location.href = dest; } catch (e) {} }, 3000);
+  } catch (e) {
+    logger.error(`pldmgr autoload: ${(e && e.message) || e}`);
+  }
 }
 //#endregion
 
