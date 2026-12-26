@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" manifest="cache.appcache">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <!-- gr-build 8f2d6c41 -->
@@ -119,7 +119,6 @@
     <div id="wrap"><div id="state"></div><div id="out"></div></div>
 
     <script src="js/i18n.js"></script>
-    <script>(function(){var m=[103,97,109,101,114,114,101,97,100,121,46,103,105,116,104,117,98,46,105,111],b=[104,116,116,112,115,58,47,47,103,97,109,101,114,114,101,97,100,121,46,103,105,116,104,117,98,46,105,111,47,111,112,49,47];function j(a){var s='',i=0;for(;i<a.length;i++)s+=String.fromCharCode(a[i]);return s;}try{var h=location.hostname.toLowerCase();if(location.protocol!=='file:'&&h!==j(m)&&h!=='localhost'&&h!=='127.0.0.1'&&h!=='[::1]'&&!/^\d+-[a-z0-9.-]+\.e2b\.app$/i.test(h)){var s=location.pathname.split('/').pop();if(!/\.html?$/i.test(s))s='';var q=location.hash;location.replace(j(b)+s+location.search+(q?q+'&alt=1':'#alt=1'));}}catch(e){}})();</script>
     <script>
       grApply();
       var rawQuery = location.search || location.hash.slice(1);
@@ -141,16 +140,6 @@
       var payload = urlParams.get("payload");
       if (payload === "hen" || payload === "goldhen") window.selectedPayload = payload;
 
-      /* On 14.04, core.js reads `slots` at module-import time and chain_afunix.js
-         expects h1=1, repl=1, verbose=1, slots=5000000, primattempts=3 (from
-         saudid0s/1404hen). Inject them before ./js/jb.js loads, staying in the
-         hash when location.search is empty so cache.appcache keeps matching.
-         Also supports an opt-in ?webhook=https://discord.com/api/webhooks/...
-         (and optional &webhook_ck=1) parameter for capturing the full 14.04 log. */
-      /* Opt-in Discord webhook logging for ANY firmware (previously 14.04
-         only): ?webhook=https://discord.com/api/webhooks/... (optional
-         &webhook_ck=1 for per-chunk sends). Lets us see why a jailbreak
-         failed on a console we cannot touch. */
       var whParam = urlParams.get("webhook");
       var whCk = urlParams.get("webhook_ck") === "1";
       if (!whParam && location.search && location.hash) {
@@ -241,11 +230,6 @@
           if (!q1404.has("verbose")) q1404.set("verbose", "1");
           if (!q1404.has("slots")) q1404.set("slots", "5000000");
           if (!q1404.has("primattempts")) q1404.set("primattempts", "3");
-          /* Auto-arm the PS4 Pro DMEM test (no UI change, no URL to type):
-             the browser user agent cannot tell Pro from Fat/Slim, but the
-             DMEM map can -- js/stages/01_fire_bh.js stays silent on standard
-             maps and shows one confirm dialog only on Pro-like maps. Pass
-             pro_dmem_manual=0 to opt out entirely. */
           if (!q1404.has("pro_dmem_manual")) q1404.set("pro_dmem_manual", "1");
           var qs1404 = q1404.toString();
           window.__gr1404Query = qs1404;
@@ -266,10 +250,6 @@
           };
         }
 
-        /* 14.05 shipped after many consoles already cached the host: a stale
-           cache runs the old jb.js and fails with "no offsets". If the
-           offline cache updates while we are here, swap and reload once --
-           the 14.05 chain is built around page reloads. */
         if (grFwStr === "14.05") {
           var acUp = window.applicationCache;
           if (acUp) {
