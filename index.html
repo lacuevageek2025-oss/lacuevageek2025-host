@@ -14,6 +14,8 @@
       --magenta: #ff2a85;
       --amber: #ffb703;
       --emerald: #00e5a0;
+      --orange-fire: #ff6b35;
+      --lime-gr: #84cc16;
       --blue-dl: #38bdf8;
       --indigo-util: #818cf8;
       --text-main: #f4f7fb;
@@ -245,6 +247,18 @@
       box-shadow: 0 14px 32px rgba(255, 183, 3, 0.22);
     }
 
+    .card-f1reball:hover,
+    .card-f1reball:focus-visible {
+      border-color: var(--orange-fire);
+      box-shadow: 0 14px 32px rgba(255, 107, 53, 0.24);
+    }
+
+    .card-gamerready:hover,
+    .card-gamerready:focus-visible {
+      border-color: var(--lime-gr);
+      box-shadow: 0 14px 32px rgba(132, 204, 22, 0.24);
+    }
+
     .card-elnino:hover,
     .card-elnino:focus-visible {
       border-color: var(--emerald);
@@ -301,6 +315,18 @@
       border: 1px solid rgba(255, 183, 3, 0.35);
     }
 
+    .card-f1reball .icono-box {
+      background: rgba(255, 107, 53, 0.14);
+      color: #ff9f76;
+      border: 1px solid rgba(255, 107, 53, 0.35);
+    }
+
+    .card-gamerready .icono-box {
+      background: rgba(132, 204, 22, 0.14);
+      color: #bef264;
+      border: 1px solid rgba(132, 204, 22, 0.35);
+    }
+
     .card-elnino .icono-box {
       background: rgba(0, 229, 160, 0.14);
       color: #66f7c8;
@@ -353,6 +379,18 @@
       color: var(--cyan);
       border-color: rgba(0, 242, 254, 0.35);
       background: rgba(0, 242, 254, 0.08);
+    }
+
+    .card-f1reball .tag-tipo {
+      color: #ffb494;
+      border-color: rgba(255, 107, 53, 0.4);
+      background: rgba(255, 107, 53, 0.12);
+    }
+
+    .card-gamerready .tag-tipo {
+      color: #d9f99d;
+      border-color: rgba(132, 204, 22, 0.4);
+      background: rgba(132, 204, 22, 0.12);
     }
 
     .card-dl .tag-tipo {
@@ -427,6 +465,26 @@
     .card-gamerhack:hover .btn-lanzar,
     .card-gamerhack:focus-visible .btn-lanzar {
       background: var(--amber);
+      color: #05080f;
+    }
+
+    .card-f1reball .btn-lanzar {
+      background: rgba(255, 107, 53, 0.16);
+      color: #ffb494;
+    }
+    .card-f1reball:hover .btn-lanzar,
+    .card-f1reball:focus-visible .btn-lanzar {
+      background: var(--orange-fire);
+      color: #05080f;
+    }
+
+    .card-gamerready .btn-lanzar {
+      background: rgba(132, 204, 22, 0.16);
+      color: #d9f99d;
+    }
+    .card-gamerready:hover .btn-lanzar,
+    .card-gamerready:focus-visible .btn-lanzar {
+      background: var(--lime-gr);
       color: #05080f;
     }
 
@@ -844,6 +902,42 @@
           </div>
           <div class="btn-lanzar">
             <span>Abrir WebKitty</span>
+            <span>&#10140;</span>
+          </div>
+        </a>
+
+        <a href="./Host%20F1reball-x%209.xx%20to%2014.05/ps4-jb-master/index.html" class="card card-f1reball">
+          <div>
+            <div class="card-top">
+              <div class="icono-box">FX</div>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 9.xx–14.05</span>
+                <span class="tag-tipo">Jailbreak</span>
+              </div>
+            </div>
+            <h3>F1reball-x Host</h3>
+            <p>Host de F1reball-x alojado localmente en este repositorio con soporte de jailbreak para PlayStation 4 en firmwares 9.xx hasta 14.05.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Abrir F1reball-x</span>
+            <span>&#10140;</span>
+          </div>
+        </a>
+
+        <a href="./Host%20GamerReady%20PS4%209.xx%20to%2014.05/index.html" class="card card-gamerready">
+          <div>
+            <div class="card-top">
+              <div class="icono-box">GR</div>
+              <div class="tags-wrap">
+                <span class="tag-version">FW 9.xx–14.05</span>
+                <span class="tag-tipo">Jailbreak</span>
+              </div>
+            </div>
+            <h3>GamerReady Host</h3>
+            <p>Host de GamerReady alojado localmente en este repositorio con soporte de jailbreak para PlayStation 4 en firmwares 9.xx hasta 14.05.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Abrir GamerReady</span>
             <span>&#10140;</span>
           </div>
         </a>
