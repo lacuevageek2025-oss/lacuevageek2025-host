@@ -1,0 +1,30 @@
+{
+  "consolas": [
+    "PS3",
+    "PS4",
+    "PS5",
+    "XBOX 360",
+    "WII",
+    "SWITCH 1"
+  ],
+  "juegos": [
+    {
+      "id": "game_1798674184367",
+      "consola": "PS4",
+      "codigo": "CUSA16596",
+      "formato": "PKG",
+      "titulo": "Cyberpunk 2077",
+      "portada": "https://www.superpsx.com/wp-content/uploads/2026/12/Cyberpunk-2077-PS4-PKG.jpg",
+      "desc": "Cyberpunk 2077 is a single-player role-playing game published by CD PROJEKT RED S.A., set in the future megalopolis of Night City. It was released on PlayStation 4 on June 20, 2021. You play as a cybernetic mercenary caught in a desperate struggle to survive, building a reputation through jobs and relationships as your choices influence the story and the world around you. Take on dangerous jobs, explore Night City and shape your path through choices that affect the people around you. Cyberpunk 2077 PS4 Fake PKG is available for download and installation. Game updates & DLC (PKG) can be installed on any exploited PlayStation 4 via USB or FTP.",
+      "enlaces": {
+        "base": "https://1fichier.com/?gk60zbdbiytrsj1ebz8a&af=4186346",
+        "update": "https://1fichier.com/?k3m0tt3ks2vzpy7g4622&af=4186346",
+        "dlc": "",
+        "extras": "",
+        "backport": "",
+        "extraCustomLabel": "",
+        "extraCustomUrl": ""
+      }
+    }
+  ]
+}
