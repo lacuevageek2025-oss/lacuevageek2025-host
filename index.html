@@ -15,6 +15,7 @@
       --amber: #ffb703;
       --emerald: #00e5a0;
       --orange-fire: #ff6b35;
+      --mansoor: #6366f1;
       --blue-dl: #38bdf8;
       --indigo-util: #818cf8;
       --text-main: #f4f7fb;
@@ -252,6 +253,12 @@
       box-shadow: 0 14px 32px rgba(255, 107, 53, 0.24);
     }
 
+    .card-mansoor:hover,
+    .card-mansoor:focus-visible {
+      border-color: #a5b4fc;
+      box-shadow: 0 14px 32px rgba(99, 102, 241, 0.25);
+    }
+
     .card-elnino:hover,
     .card-elnino:focus-visible {
       border-color: var(--emerald);
@@ -314,6 +321,12 @@
       border: 1px solid rgba(255, 107, 53, 0.35);
     }
 
+    .card-mansoor .icono-box {
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.4);
+    }
+
     .card-elnino .icono-box {
       background: rgba(0, 229, 160, 0.14);
       color: #66f7c8;
@@ -372,6 +385,12 @@
       color: #ffb494;
       border-color: rgba(255, 107, 53, 0.4);
       background: rgba(255, 107, 53, 0.12);
+    }
+
+    .card-mansoor .tag-tipo {
+      color: #c7d2fe;
+      border-color: rgba(129, 140, 248, 0.42);
+      background: rgba(99, 102, 241, 0.14);
     }
 
     .card-dl .tag-tipo {
@@ -457,6 +476,16 @@
     .card-f1reball:focus-visible .btn-lanzar {
       background: var(--orange-fire);
       color: #05080f;
+    }
+
+    .card-mansoor .btn-lanzar {
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+    }
+    .card-mansoor:hover .btn-lanzar,
+    .card-mansoor:focus-visible .btn-lanzar {
+      background: var(--mansoor);
+      color: #ffffff;
     }
 
     .card-elnino .btn-lanzar {
@@ -894,6 +923,24 @@
             <span>&#10140;</span>
           </div>
         </a>
+
+        <a href="./polpNO-main%20%28mansoor0x%29/index.html" class="card card-mansoor">
+          <div>
+            <div class="card-top">
+              <div class="icono-box">M0</div>
+              <div class="tags-wrap">
+                <span class="tag-version">Hasta FW 14.05</span>
+                <span class="tag-tipo">polpNO</span>
+              </div>
+            </div>
+            <h3>mansoor0x Host</h3>
+            <p>Compilación polpNO de mansoor0x alojada localmente en este repositorio, con soporte de liberación para PlayStation 4 hasta firmware 14.05.</p>
+          </div>
+          <div class="btn-lanzar">
+            <span>Abrir mansoor0x</span>
+            <span>&#10140;</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -1213,3 +1260,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
