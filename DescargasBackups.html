@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaCuevaGeek2025 | Descargas de Juegos y ROMs</title>
+  <style>
+    :root {
+      --bg-dark: #06080d;
+      --bg-card: rgba(16, 22, 36, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --cyan: #00f2fe;
+      --purple: #9d5cff;
+      --magenta: #ff2a85;
+      --amber: #ffb703;
+      --emerald: #00e5a0;
+      --blue-dl: #38bdf8;
+      --text-main: #f4f7fb;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 242, 254, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(157, 92, 255, 0.16) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px;
+    }
+
+    .panel-principal {
+      width: 100%;
+      max-width: 1020px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 34px 30px 26px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-principal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta), var(--amber), var(--emerald));
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(0, 242, 254, 0.35));
+    }
+
+    .titulo-canal {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #ffffff 10%, var(--cyan) 55%, #c59fff 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .subtitulo {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-volver {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--cyan);
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.32);
+      transition: all 0.2s ease;
+    }
+
+    .btn-volver:hover {
+      background: var(--cyan);
+      color: #05080f;
+    }
+
+    .aviso-legal {
+      background: rgba(255, 183, 3, 0.09);
+      border: 1px solid rgba(255, 183, 3, 0.34);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #f8fafc;
+    }
+
+    .aviso-legal strong {
+      color: #ffd166;
+    }
+
+    .controles-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .consolas-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-consola {
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 18, 32, 0.9);
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-consola:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .tab-consola.activa {
+      background: linear-gradient(90deg, rgba(0, 242, 254, 0.2), rgba(157, 92, 255, 0.24));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(0, 242, 254, 0.18);
+    }
+
+    .barra-filtro {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input-buscar {
+      flex: 1 1 280px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(6, 9, 16, 0.88);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input-buscar:focus {
+      border-color: var(--cyan);
+    }
+
+    .contador-juegos {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 13px;
+      border-radius: 999px;
+    }
+
+    .grid-juegos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .juego-card {
+      background: linear-gradient(150deg, rgba(24, 32, 52, 0.94), rgba(12, 17, 29, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .juego-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-dl);
+    }
+
+    .juego-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-consola {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(0, 242, 254, 0.12);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+    }
+
+    .badge-formato {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .juego-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .juego-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .juego-acciones {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-descargar-juego {
+      flex: 1;
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #050914;
+      background: linear-gradient(90deg, var(--cyan), #a5b4fc);
+    }
+
+    .btn-eliminar {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      background: rgba(255, 42, 133, 0.15);
+      color: #ff9bc7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-eliminar:hover {
+      background: var(--magenta);
+      color: #fff;
+    }
+
+    .vacio {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .btn-admin {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-admin:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Modal Admin */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.84);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0f1626;
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 {
+      color: var(--cyan);
+      font-size: 1.12rem;
+    }
+
+    .btn-cerrar {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .tabs-admin {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-admin {
+      flex: 1;
+      padding: 8px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 9, 16, 0.8);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-admin.activa {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 242, 254, 0.12);
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .campo label {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      background: rgba(6, 9, 16, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      color: #fff;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .fila-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primario {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--cyan), #a5b4fc);
+      color: #050914;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .acciones-json {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-sec {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      background: rgba(0, 242, 254, 0.1);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-peligro {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff9bc7;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .msg-ok {
+      color: var(--emerald);
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    .msg-err {
+      color: #ff79b4;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .fila-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="panel-principal">
+    <header>
+      <div class="marca">
+        <img src="./Logo.png" alt="Logo LaCuevaGeek2025" class="logo-img">
+        <div>
+          <h1 class="titulo-canal">Descargas de Juegos</h1>
+          <p class="subtitulo">Catálogo por consola y ROMs · LaCuevaGeek2025</p>
+        </div>
+      </div>
+      <a href="./index.html" class="btn-volver">&#8592; Volver al Host</a>
+    </header>
+
+    <div class="aviso-legal" role="note">
+      <strong>Advertencia legal:</strong> LaCuevaGeek2025 no se hace responsable por el uso que le des a los enlaces o archivos mostrados en esta sección. Descarga únicamente respaldos o ROMs de juegos de los cuales ya poseas el título original.
+    </div>
+
+    <section class="controles-top" aria-label="Filtros de consolas">
+      <div class="consolas-tabs" id="consolas-tabs"></div>
+
+      <div class="barra-filtro">
+        <input type="search" id="buscar-juego" class="input-buscar" placeholder="Buscar juego, ROM, formato o región..." autocomplete="off">
+        <span class="contador-juegos" id="contador-juegos">0 títulos</span>
+      </div>
+    </section>
+
+    <section class="grid-juegos" id="grid-juegos" aria-label="Listado de juegos"></section>
+    <div class="vacio" id="estado-vacio" hidden>No hay juegos registrados para esta consola o búsqueda.</div>
+
+    <footer>
+      <span>LaCuevaGeek2025 · Catálogo de respaldos</span>
+      <button type="button" class="btn-admin" id="btn-abrir-admin">&#128274; Admin Juegos / Consolas</button>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal-admin" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+      <div class="modal-head">
+        <h3 id="titulo-modal">Administrar Juegos y Consolas</h3>
+        <button type="button" class="btn-cerrar" id="btn-cerrar-admin" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <form id="form-login">
+        <div class="campo">
+          <label for="user-admin">Usuario</label>
+          <input type="text" id="user-admin" required autocomplete="username">
+        </div>
+        <div class="campo">
+          <label for="pass-admin">Contraseña</label>
+          <input type="password" id="pass-admin" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primario">Iniciar sesión</button>
+        <div class="msg-err" id="err-login" hidden></div>
+      </form>
+
+      <div id="panel-admin" hidden>
+        <div class="tabs-admin">
+          <button type="button" class="tab-admin activa" data-tab="juego">+ Agregar Juego / ROM</button>
+          <button type="button" class="tab-admin" data-tab="consola">+ Agregar Consola</button>
+        </div>
+
+        <form id="form-juego">
+          <div class="fila-2">
+            <div class="campo">
+              <label for="juego-consola">Consola</label>
+              <select id="juego-consola" required></select>
+            </div>
+            <div class="campo">
+              <label for="juego-formato">Formato</label>
+              <input type="text" id="juego-formato" placeholder="PKG, ISO, NSP, XCI, RVZ" required>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="juego-titulo">Nombre del juego / ROM</label>
+            <input type="text" id="juego-titulo" placeholder="Ej: Super Mario Galaxy" required>
+          </div>
+
+          <div class="campo">
+            <label for="juego-desc">Notas / Región / Tamaño</label>
+            <textarea id="juego-desc" rows="2" placeholder="Ej: USA · Respaldo de copia personal"></textarea>
+          </div>
+
+          <div class="campo">
+            <label for="juego-url">Enlace de descarga</label>
+            <input type="url" id="juego-url" placeholder="https://..." required>
+          </div>
+
+          <button type="submit" class="btn-primario">Guardar juego / ROM</button>
+        </form>
+
+        <form id="form-consola" hidden>
+          <div class="campo">
+            <label for="nueva-consola">Nombre de la consola o sistema</label>
+            <input type="text" id="nueva-consola" placeholder="Ej: DREAMCAST, PSP, SWITCH 2" required>
+          </div>
+          <button type="submit" class="btn-primario">Agregar consola</button>
+        </form>
+
+        <div class="msg-ok" id="msg-admin" hidden></div>
+
+        <div class="acciones-json">
+          <button type="button" class="btn-sec" id="btn-exportar">&#11015; Exportar juegos.json</button>
+          <button type="button" class="btn-peligro" id="btn-logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ADMIN_USER = 'admin';
+      const ADMIN_PASS = 'cueva2025';
+      const STORAGE_KEY = 'lcg_juegos_catalogo_v1';
+
+      const CONSOLAS_BASE = ['PS3', 'PS4', 'PS5', 'XBOX 360', 'WII', 'SWITCH 1'];
+
+      let estado = {
+        consolas: [...CONSOLAS_BASE],
+        juegos: []
+      };
+
+      let consolaActiva = 'TODAS';
+      let isAdmin = sessionStorage.getItem('lcg_admin_ok') === '1';
+
+      const tabsEl = document.getElementById('consolas-tabs');
+      const gridEl = document.getElementById('grid-juegos');
+      const vacioEl = document.getElementById('estado-vacio');
+      const contadorEl = document.getElementById('contador-juegos');
+      const buscarEl = document.getElementById('buscar-juego');
+      const selectConsolaEl = document.getElementById('juego-consola');
+
+      const modal = document.getElementById('modal-admin');
+      const btnAbrir = document.getElementById('btn-abrir-admin');
+      const btnCerrar = document.getElementById('btn-cerrar-admin');
+      const formLogin = document.getElementById('form-login');
+      const panelAdmin = document.getElementById('panel-admin');
+      const errLogin = document.getElementById('err-login');
+      const formJuego = document.getElementById('form-juego');
+      const formConsola = document.getElementById('form-consola');
+      const msgAdmin = document.getElementById('msg-admin');
+      const btnExportar = document.getElementById('btn-exportar');
+      const btnLogout = document.getElementById('btn-logout');
+
+      const guardarLocal = () => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      };
+
+      const normalizarEstado = (raw) => {
+        const consolasSet = new Set([
+          ...CONSOLAS_BASE,
+          ...(Array.isArray(raw?.consolas) ? raw.consolas : [])
+        ]);
+        return {
+          consolas: Array.from(consolasSet),
+          juegos: Array.isArray(raw?.juegos) ? raw.juegos : []
+        };
+      };
+
+      const renderTabs = () => {
+        tabsEl.innerHTML = '';
+        const todas = ['TODAS', ...estado.consolas];
+
+        todas.forEach((c) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-consola' + (consolaActiva === c ? ' activa' : '');
+          btn.textContent = c === 'TODAS' ? 'Todas las consolas' : c;
+          btn.addEventListener('click', () => {
+            consolaActiva = c;
+            renderTabs();
+            renderJuegos();
+          });
+          tabsEl.appendChild(btn);
+        });
+
+        selectConsolaEl.innerHTML = '';
+        estado.consolas.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          selectConsolaEl.appendChild(opt);
+        });
+      };
+
+      const renderJuegos = () => {
+        const q = (buscarEl.value || '').trim().toLowerCase();
+        const filtrados = estado.juegos.filter((j) => {
+          const matchConsola = consolaActiva === 'TODAS' || j.consola === consolaActiva;
+          const texto = `${j.titulo} ${j.consola} ${j.formato} ${j.desc || ''}`.toLowerCase();
+          const matchTexto = !q || texto.includes(q);
+          return matchConsola && matchTexto;
+        });
+
+        gridEl.innerHTML = '';
+        filtrados.forEach((j) => {
+          const card = document.createElement('article');
+          card.className = 'juego-card';
+          card.innerHTML = `
+            <div>
+              <div class="juego-meta-top">
+                <span class="badge-consola">${j.consola}</span>
+                <span class="badge-formato">${j.formato}</span>
+              </div>
+              <h3>${j.titulo}</h3>
+              <p>${j.desc || 'Respaldo / ROM disponible para descarga.'}</p>
+            </div>
+            <div class="juego-acciones">
+              <a href="${j.url}" class="btn-descargar-juego" target="_blank" rel="noopener noreferrer">
+                <span>Obtener enlace</span>
+                <span>&#10140;</span>
+              </a>
+            </div>
+          `;
+
+          if (isAdmin) {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'btn-eliminar';
+            del.textContent = 'Borrar';
+            del.addEventListener('click', () => {
+              estado.juegos = estado.juegos.filter((item) => item.id !== j.id);
+              guardarLocal();
+              renderJuegos();
+            });
+            card.querySelector('.juego-acciones').appendChild(del);
+          }
+
+          gridEl.appendChild(card);
+        });
+
+        vacioEl.hidden = filtrados.length > 0;
+        contadorEl.textContent = filtrados.length === 1 ? '1 título' : `${filtrados.length} títulos`;
+      };
+
+      const actualizarVistaAdmin = () => {
+        formLogin.hidden = isAdmin;
+        panelAdmin.hidden = !isAdmin;
+      };
+
+      document.querySelectorAll('.tab-admin').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab-admin').forEach((t) => t.classList.remove('activa'));
+          tab.classList.add('activa');
+          const modo = tab.dataset.tab;
+          formJuego.hidden = modo !== 'juego';
+          formConsola.hidden = modo !== 'consola';
+        });
+      });
+
+      btnAbrir.addEventListener('click', () => {
+        actualizarVistaAdmin();
+        modal.hidden = false;
+      });
+      btnCerrar.addEventListener('click', () => { modal.hidden = true; });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.hidden = true;
+      });
+
+      formLogin.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('user-admin').value.trim();
+        const p = document.getElementById('pass-admin').value;
+        if (u === ADMIN_USER && p === ADMIN_PASS) {
+          isAdmin = true;
+          sessionStorage.setItem('lcg_admin_ok', '1');
+          errLogin.hidden = true;
+          actualizarVistaAdmin();
+          renderJuegos();
+        } else {
+          errLogin.textContent = 'Usuario o contraseña incorrectos.';
+          errLogin.hidden = false;
+        }
+      });
+
+      btnLogout.addEventListener('click', () => {
+        isAdmin = false;
+        sessionStorage.removeItem('lcg_admin_ok');
+        actualizarVistaAdmin();
+        renderJuegos();
+      });
+
+      formJuego.addEventListener('submit', (e) => {
+        e.preventDefault();
+        estado.juegos.unshift({
+          id: 'game_' + Date.now(),
+          consola: document.getElementById('juego-consola').value,
+          formato: document.getElementById('juego-formato').value.trim().toUpperCase(),
+          titulo: document.getElementById('juego-titulo').value.trim(),
+          desc: document.getElementById('juego-desc').value.trim(),
+          url: document.getElementById('juego-url').value.trim()
+        });
+        guardarLocal();
+        renderJuegos();
+        formJuego.reset();
+        msgAdmin.textContent = 'Juego guardado. Exporta juegos.json para publicarlo.';
+        msgAdmin.hidden = false;
+      });
+
+      formConsola.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('nueva-consola').value.trim().toUpperCase();
+        if (nombre && !estado.consolas.includes(nombre)) {
+          estado.consolas.push(nombre);
+          guardarLocal();
+          renderTabs();
+          renderJuegos();
+          formConsola.reset();
+          msgAdmin.textContent = `Consola "${nombre}" agregada.`;
+          msgAdmin.hidden = false;
+        }
+      });
+
+      btnExportar.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'juegos.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      buscarEl.addEventListener('input', renderJuegos);
+
+      // Carga inicial desde localStorage y luego intenta juegos.json
+      try {
+        const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (local) estado = normalizarEstado(local);
+      } catch {}
+
+      renderTabs();
+      renderJuegos();
+
+      fetch('./juegos.json?t=' + Date.now())
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && (Array.isArray(data.juegos) || Array.isArray(data.consolas))) {
+            estado = normalizarEstado(data);
+            guardarLocal();
+            renderTabs();
+            renderJuegos();
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

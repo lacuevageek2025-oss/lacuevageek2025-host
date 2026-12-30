@@ -215,6 +215,7 @@
       text-decoration: none;
       color: var(--text-main);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
     }
 
     .card:hover,
@@ -413,6 +414,38 @@
 
     .card p + p {
       margin-top: -10px;
+    }
+
+    .selector-version-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .selector-version-wrap label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #bae6fd;
+      letter-spacing: 0.4px;
+    }
+
+    .selector-version {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(6, 11, 22, 0.92);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .selector-version:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.14);
     }
 
     .btn-lanzar {
@@ -615,6 +648,7 @@
       border-radius: 14px;
       padding: 14px 15px;
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
     }
 
     .util-item:hover {
@@ -765,6 +799,22 @@
       outline: none;
     }
 
+    .btn-borrar-custom {
+      background: rgba(255, 42, 133, 0.16);
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      color: #ff9bc7;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-borrar-custom:hover {
+      background: var(--magenta);
+      color: #fff;
+    }
+
     .util-vacio {
       text-align: center;
       padding: 20px 12px;
@@ -779,6 +829,167 @@
       height: 1px;
       margin: 28px 0 30px;
       background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.45), rgba(255, 42, 133, 0.45), transparent);
+    }
+
+    .btn-admin-toggle {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-admin-toggle:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-admin {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0f1626;
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      color: var(--cyan);
+    }
+
+    .btn-cerrar-modal {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .campo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .campo-form label {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .campo-form input,
+    .campo-form select,
+    .campo-form textarea {
+      background: rgba(6, 9, 16, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      color: #fff;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .campo-form input:focus,
+    .campo-form select:focus,
+    .campo-form textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .fila-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primario {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--cyan), #a5b4fc);
+      color: #050914;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-secundario {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      background: rgba(0, 242, 254, 0.08);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-peligro {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 42, 133, 0.4);
+      background: rgba(255, 42, 133, 0.12);
+      color: #ff9bc7;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-acciones-extra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .msg-error {
+      color: #ff79b4;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    .msg-ok {
+      color: var(--emerald);
+      font-size: 0.8rem;
+      margin-top: 8px;
     }
 
     footer {
@@ -817,6 +1028,9 @@
       }
       .titulo-canal {
         font-size: 1.55rem;
+      }
+      .fila-2col {
+        grid-template-columns: 1fr;
       }
       footer {
         flex-direction: column;
@@ -997,60 +1211,44 @@
         <div class="linea-separadora"></div>
       </div>
 
-      <div class="grid-proyectos">
-        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanoDNS-Desktop-0.2.1-windows-x64/nanoDNS-Desktop-0.2.1-windows-x64.zip" class="card card-dl" download>
+      <div class="grid-proyectos" id="grid-nanodns">
+        <div class="card card-dl">
           <div>
             <div class="card-top">
-              <div class="icono-box">PC</div>
+              <div class="icono-box">ND</div>
               <div class="tags-wrap">
-                <span class="tag-version">v0.2.1 · x64</span>
-                <span class="tag-tipo">.ZIP</span>
+                <span class="tag-version" id="nanodns-badge-version">v0.4a · PS4 Payload</span>
+                <span class="tag-tipo" id="nanodns-badge-tipo">.ELF</span>
               </div>
             </div>
-            <h3>nanoDNS Desktop</h3>
-            <p>Versión para Windows 64-bit. Permite levantar tu servidor DNS local para bloquear actualizaciones en PS4 y PS5.</p>
-          </div>
-          <div class="btn-lanzar">
-            <span>Descargar para Windows</span>
-            <span>&#11015;</span>
-          </div>
-        </a>
-
-        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanodns-ps4.elf" class="card card-dl" download>
-          <div>
-            <div class="card-top">
-              <div class="icono-box">P4</div>
-              <div class="tags-wrap">
-                <span class="tag-version">PS4 Payload</span>
-                <span class="tag-tipo">.ELF</span>
-              </div>
+            <h3>nanoDNS (Selector de versiones)</h3>
+            <p id="nanodns-desc">Actualización del payload ELF para ejecutar nanoDNS 0.4a directamente en tu consola PlayStation 4.</p>
+            <div class="selector-version-wrap">
+              <label for="selector-nanodns">Elige la compilación que quieres descargar:</label>
+              <select id="selector-nanodns" class="selector-version">
+                <option value="https://github.com/lacuevageek2025-oss/lacuevageek2025-host/raw/refs/heads/main/nanodns-ps4%200.4a.elf" data-version="v0.4a · PS4 Payload" data-tipo=".ELF" data-desc="Actualización del payload ELF para ejecutar nanoDNS 0.4a directamente en tu consola PlayStation 4." data-btn="Descargar nanodns-ps4 0.4a.elf">
+                  nanoDNS PS4 0.4a (.ELF) — Recomendada
+                </option>
+                <option value="https://github.com/lacuevageek2025-oss/lacuevageek2025-host/raw/refs/heads/main/nanodns-ps5%200.4a.elf" data-version="v0.4a · PS5 Payload" data-tipo=".ELF" data-desc="Actualización del payload ELF para ejecutar nanoDNS 0.4a directamente en tu consola PlayStation 5." data-btn="Descargar nanodns-ps5 0.4a.elf">
+                  nanoDNS PS5 0.4a (.ELF) — Recomendada
+                </option>
+                <option value="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanoDNS-Desktop-0.2.1-windows-x64/nanoDNS-Desktop-0.2.1-windows-x64.zip" data-version="v0.2.1 · x64" data-tipo=".ZIP" data-desc="Versión para Windows 64-bit. Permite levantar tu servidor DNS local para bloquear actualizaciones en PS4 y PS5." data-btn="Descargar para Windows (.ZIP)">
+                  nanoDNS Desktop v0.2.1 Windows x64 (.ZIP)
+                </option>
+                <option value="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanodns-ps4.elf" data-version="PS4 Payload (Anterior)" data-tipo=".ELF" data-desc="Versión ELF anterior del servicio nanoDNS para PlayStation 4." data-btn="Descargar nanodns-ps4.elf">
+                  nanoDNS PS4 Anterior (.ELF)
+                </option>
+                <option value="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanodns-PS5.elf" data-version="PS5 Payload (Anterior)" data-tipo=".ELF" data-desc="Versión ELF anterior del servicio nanoDNS para PlayStation 5." data-btn="Descargar nanodns-PS5.elf">
+                  nanoDNS PS5 Anterior (.ELF)
+                </option>
+              </select>
             </div>
-            <h3>nanoDNS PS4</h3>
-            <p>Payload ELF para ejecutar el servicio nanoDNS directamente en tu consola PlayStation 4.</p>
           </div>
-          <div class="btn-lanzar">
-            <span>Descargar nanodns-ps4.elf</span>
+          <a href="https://github.com/lacuevageek2025-oss/lacuevageek2025-host/raw/refs/heads/main/nanodns-ps4%200.4a.elf" id="btn-descargar-nanodns" class="btn-lanzar" download>
+            <span id="texto-btn-nanodns">Descargar nanodns-ps4 0.4a.elf</span>
             <span>&#11015;</span>
-          </div>
-        </a>
-
-        <a href="https://raw.githubusercontent.com/lacuevageek2025-oss/lacuevageek2025-host/main/nanodns-PS5.elf" class="card card-dl" download>
-          <div>
-            <div class="card-top">
-              <div class="icono-box">P5</div>
-              <div class="tags-wrap">
-                <span class="tag-version">PS5 Payload</span>
-                <span class="tag-tipo">.ELF</span>
-              </div>
-            </div>
-            <h3>nanoDNS PS5</h3>
-            <p>Payload ELF para ejecutar el servicio nanoDNS directamente en tu consola PlayStation 5.</p>
-          </div>
-          <div class="btn-lanzar">
-            <span>Descargar nanodns-PS5.elf</span>
-            <span>&#11015;</span>
-          </div>
-        </a>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1189,13 +1387,95 @@
 
     <footer>
       <span>YouTube: <a href="https://www.youtube.com/@LaCuevaGeek2025" target="_blank" rel="noopener noreferrer">LaCuevaGeek2025</a></span>
-      <span>PS4 + PS5 WebKit Project</span>
+      <button type="button" class="btn-admin-toggle" id="btn-abrir-admin">&#128274; Admin Descargas</button>
       <span>Portal creado por <strong>El W-Gamer</strong></span>
     </footer>
   </main>
 
+  <!-- Modal Admin -->
+  <div class="modal-backdrop" id="modal-admin" hidden>
+    <div class="modal-admin" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-admin">
+      <div class="modal-header">
+        <h3 id="titulo-modal-admin">Panel de Descargas · Admin</h3>
+        <button type="button" class="btn-cerrar-modal" id="btn-cerrar-admin" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <form id="form-login-admin">
+        <div class="campo-form">
+          <label for="admin-user">Usuario</label>
+          <input type="text" id="admin-user" required autocomplete="username">
+        </div>
+        <div class="campo-form">
+          <label for="admin-pass">Contraseña</label>
+          <input type="password" id="admin-pass" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primario">Iniciar sesión</button>
+        <div class="msg-error" id="msg-login-error" hidden></div>
+      </form>
+
+      <div id="panel-gestion-admin" hidden>
+        <form id="form-nueva-descarga">
+          <div class="fila-2col">
+            <div class="campo-form">
+              <label for="dl-seccion">Sección</label>
+              <select id="dl-seccion">
+                <option value="utilidades">Utilidades &amp; Updates</option>
+                <option value="nanodns">nanoDNS (al selector)</option>
+              </select>
+            </div>
+            <div class="campo-form">
+              <label for="dl-tipo">Extensión / Chip</label>
+              <input type="text" id="dl-tipo" placeholder=".ELF, APK, .ZIP" required>
+            </div>
+          </div>
+
+          <div class="fila-2col">
+            <div class="campo-form">
+              <label for="dl-titulo">Título / Opción</label>
+              <input type="text" id="dl-titulo" placeholder="Ej: nanoDNS PS4 0.5a" required>
+            </div>
+            <div class="campo-form">
+              <label for="dl-meta">Subtítulo / Versión</label>
+              <input type="text" id="dl-meta" placeholder="Ej: v0.5a · PS4 Payload" required>
+            </div>
+          </div>
+
+          <div class="fila-2col">
+            <div class="campo-form">
+              <label for="dl-icono">Iniciales Icono (2-3 letras)</label>
+              <input type="text" id="dl-icono" maxlength="3" placeholder="Ej: GH" required>
+            </div>
+            <div class="campo-form">
+              <label for="dl-btn">Texto del botón</label>
+              <input type="text" id="dl-btn" placeholder="Ej: Descargar 0.5a" required>
+            </div>
+          </div>
+
+          <div class="campo-form">
+            <label for="dl-desc">Descripción</label>
+            <textarea id="dl-desc" rows="2" placeholder="Descripción breve de la descarga..." required></textarea>
+          </div>
+
+          <div class="campo-form">
+            <label for="dl-url">URL directa de descarga (GitHub Raw)</label>
+            <input type="url" id="dl-url" placeholder="https://github.com/.../raw/..." required>
+          </div>
+
+          <button type="submit" class="btn-primario">+ Agregar descarga</button>
+          <div class="msg-ok" id="msg-admin-ok" hidden></div>
+        </form>
+
+        <div class="admin-acciones-extra">
+          <button type="button" class="btn-secundario" id="btn-exportar-json">&#11015; Exportar descargas.json</button>
+          <button type="button" class="btn-peligro" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      // ===== Service Worker =====
       const estadoEl = document.getElementById('estado-cache');
       if (!('serviceWorker' in navigator)) {
         if (estadoEl) estadoEl.textContent = 'Caché por navegador estándar (sin Service Worker).';
@@ -1211,7 +1491,6 @@
                 estadoEl.innerHTML = '<span class="ok">Caché lista</span> · Los recursos cargados quedan disponibles sin conexión';
               }
             };
-
             actualizarEstado();
             window.addEventListener('online', actualizarEstado);
             window.addEventListener('offline', actualizarEstado);
@@ -1221,13 +1500,38 @@
         });
       }
 
+      // ===== Selector unificado nanoDNS =====
+      const selectorNano = document.getElementById('selector-nanodns');
+      const btnDescargarNano = document.getElementById('btn-descargar-nanodns');
+      const textoBtnNano = document.getElementById('texto-btn-nanodns');
+      const badgeVersionNano = document.getElementById('nanodns-badge-version');
+      const badgeTipoNano = document.getElementById('nanodns-badge-tipo');
+      const descNano = document.getElementById('nanodns-desc');
+
+      const sincronizarSelectorNano = () => {
+        if (!selectorNano || !btnDescargarNano) return;
+        const opt = selectorNano.options[selectorNano.selectedIndex];
+        if (!opt) return;
+        btnDescargarNano.href = opt.value;
+        if (textoBtnNano) textoBtnNano.textContent = opt.dataset.btn || 'Descargar nanoDNS';
+        if (badgeVersionNano) badgeVersionNano.textContent = opt.dataset.version || 'nanoDNS';
+        if (badgeTipoNano) badgeTipoNano.textContent = opt.dataset.tipo || 'FILE';
+        if (descNano) descNano.textContent = opt.dataset.desc || '';
+      };
+
+      if (selectorNano) {
+        selectorNano.addEventListener('change', sincronizarSelectorNano);
+        sincronizarSelectorNano();
+      }
+
+      // ===== Buscador de Utilidades =====
       const input = document.getElementById('buscar-utilidades');
       const btnLimpiar = document.getElementById('limpiar-busqueda');
       const contador = document.getElementById('contador-utilidades');
       const vacio = document.getElementById('sin-resultados-utilidades');
-      const items = Array.from(document.querySelectorAll('#lista-utilidades .util-item'));
 
       const filtrarUtilidades = () => {
+        const items = Array.from(document.querySelectorAll('#lista-utilidades .util-item'));
         const q = (input ? input.value : '').trim().toLowerCase();
         let visibles = 0;
 
@@ -1245,9 +1549,7 @@
         if (vacio) vacio.hidden = visibles > 0;
       };
 
-      if (input) {
-        input.addEventListener('input', filtrarUtilidades);
-      }
+      if (input) input.addEventListener('input', filtrarUtilidades);
       if (btnLimpiar && input) {
         btnLimpiar.addEventListener('click', () => {
           input.value = '';
@@ -1255,6 +1557,183 @@
           input.focus();
         });
       }
+
+      // ===== Sistema de Admin + Descargas Dinámicas =====
+      const ADMIN_USER = 'admin';
+      const ADMIN_PASS = 'cueva2025';
+      const STORAGE_KEY = 'lcg_custom_downloads_v1';
+
+      const gridUtil = document.getElementById('lista-utilidades');
+      const modal = document.getElementById('modal-admin');
+      const btnAbrir = document.getElementById('btn-abrir-admin');
+      const btnCerrar = document.getElementById('btn-cerrar-admin');
+      const formLogin = document.getElementById('form-login-admin');
+      const panelGestion = document.getElementById('panel-gestion-admin');
+      const msgLoginError = document.getElementById('msg-login-error');
+      const formNueva = document.getElementById('form-nueva-descarga');
+      const msgOk = document.getElementById('msg-admin-ok');
+      const btnExportar = document.getElementById('btn-exportar-json');
+      const btnLogout = document.getElementById('btn-cerrar-sesion');
+
+      let isAdmin = sessionStorage.getItem('lcg_admin_ok') === '1';
+      let customDownloads = [];
+
+      const cargarLocal = () => {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch {
+          return [];
+        }
+      };
+
+      const guardarLocal = () => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customDownloads));
+      };
+
+      const renderCustom = () => {
+        document.querySelectorAll('[data-custom-id]').forEach((el) => el.remove());
+
+        customDownloads.forEach((item) => {
+          if (item.seccion === 'nanodns' && selectorNano) {
+            const opt = document.createElement('option');
+            opt.value = item.url;
+            opt.dataset.customId = item.id;
+            opt.dataset.version = item.meta;
+            opt.dataset.tipo = item.tipo;
+            opt.dataset.desc = item.desc;
+            opt.dataset.btn = item.btn;
+            opt.textContent = `${item.titulo} (${item.tipo})`;
+            selectorNano.appendChild(opt);
+          } else if (gridUtil) {
+            const art = document.createElement('article');
+            art.className = 'util-item';
+            art.dataset.customId = item.id;
+            art.dataset.search = `${item.titulo} ${item.meta} ${item.tipo} ${item.desc}`.toLowerCase();
+            art.innerHTML = `
+              <div class="util-head">
+                <div class="util-titulo-wrap">
+                  <span class="util-icono-sm util-icono-cyan">${item.icono}</span>
+                  <div>
+                    <h3>${item.titulo}</h3>
+                    <div class="util-meta">${item.meta}</div>
+                  </div>
+                </div>
+                <span class="util-chip-apk">${item.tipo}</span>
+              </div>
+              <p class="util-desc">${item.desc}</p>
+              <div class="util-acciones">
+                <a href="${item.url}" class="util-btn-dl" download>
+                  <span>&#11015;</span>
+                  <span>${item.btn}</span>
+                </a>
+              </div>
+            `;
+            if (isAdmin) {
+              const del = document.createElement('button');
+              del.type = 'button';
+              del.className = 'btn-borrar-custom';
+              del.textContent = 'Eliminar';
+              del.addEventListener('click', () => {
+                customDownloads = customDownloads.filter((d) => d.id !== item.id);
+                guardarLocal();
+                renderCustom();
+              });
+              art.querySelector('.util-acciones').appendChild(del);
+            }
+            gridUtil.appendChild(art);
+          }
+        });
+
+        sincronizarSelectorNano();
+        filtrarUtilidades();
+      };
+
+      const actualizarVistaAdmin = () => {
+        if (isAdmin) {
+          formLogin.hidden = true;
+          panelGestion.hidden = false;
+        } else {
+          formLogin.hidden = false;
+          panelGestion.hidden = true;
+        }
+      };
+
+      btnAbrir.addEventListener('click', () => {
+        actualizarVistaAdmin();
+        modal.hidden = false;
+      });
+      btnCerrar.addEventListener('click', () => { modal.hidden = true; });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.hidden = true;
+      });
+
+      formLogin.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('admin-user').value.trim();
+        const p = document.getElementById('admin-pass').value;
+        if (u === ADMIN_USER && p === ADMIN_PASS) {
+          isAdmin = true;
+          sessionStorage.setItem('lcg_admin_ok', '1');
+          msgLoginError.hidden = true;
+          actualizarVistaAdmin();
+          renderCustom();
+        } else {
+          msgLoginError.textContent = 'Usuario o contraseña incorrectos.';
+          msgLoginError.hidden = false;
+        }
+      });
+
+      btnLogout.addEventListener('click', () => {
+        isAdmin = false;
+        sessionStorage.removeItem('lcg_admin_ok');
+        actualizarVistaAdmin();
+        renderCustom();
+      });
+
+      formNueva.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nueva = {
+          id: 'dl_' + Date.now(),
+          seccion: document.getElementById('dl-seccion').value,
+          tipo: document.getElementById('dl-tipo').value.trim(),
+          titulo: document.getElementById('dl-titulo').value.trim(),
+          meta: document.getElementById('dl-meta').value.trim(),
+          icono: document.getElementById('dl-icono').value.trim().toUpperCase(),
+          btn: document.getElementById('dl-btn').value.trim(),
+          desc: document.getElementById('dl-desc').value.trim(),
+          url: document.getElementById('dl-url').value.trim()
+        };
+        customDownloads.push(nueva);
+        guardarLocal();
+        renderCustom();
+        formNueva.reset();
+        msgOk.textContent = 'Descarga agregada. Usa "Exportar descargas.json" para publicarla a todos en GitHub.';
+        msgOk.hidden = false;
+        setTimeout(() => { msgOk.hidden = true; }, 5000);
+      });
+
+      btnExportar.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(customDownloads, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'descargas.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      customDownloads = cargarLocal();
+      fetch('./descargas.json?t=' + Date.now())
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            customDownloads = data;
+            guardarLocal();
+          }
+          renderCustom();
+        })
+        .catch(() => renderCustom());
+
       filtrarUtilidades();
     })();
   </script>
