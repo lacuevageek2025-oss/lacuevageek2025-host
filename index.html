@@ -543,6 +543,7 @@
 
     /* Sección llamativa y compacta de Utilidades */
     .utilidades-hub {
+      position: relative;
       background:
         radial-gradient(circle at 100% 0%, rgba(157, 92, 255, 0.16), transparent 48%),
         radial-gradient(circle at 0% 100%, rgba(0, 242, 254, 0.1), transparent 45%),
@@ -551,6 +552,24 @@
       border-radius: 18px;
       padding: 18px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .backup-oculto-util {
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      font-size: 0.65rem;
+      letter-spacing: 0.5px;
+      color: rgba(148, 163, 184, 0.06);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .backup-oculto-util:hover,
+    .backup-oculto-util:focus-visible {
+      color: rgba(196, 181, 253, 0.72);
+      text-decoration: underline;
+      outline: none;
     }
 
     .util-toolbar {
@@ -1382,6 +1401,12 @@
         <div class="util-vacio" id="sin-resultados-utilidades" hidden>
           No hay herramientas que coincidan con tu búsqueda.
         </div>
+
+        <a
+          href="./DescargasBackups.html"
+          class="backup-oculto-util"
+          aria-label="Respaldo de descargas"
+        >bak</a>
       </div>
     </section>
 
