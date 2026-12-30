@@ -44,7 +44,7 @@
 
     .panel-principal {
       width: 100%;
-      max-width: 1020px;
+      max-width: 1080px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
@@ -208,34 +208,71 @@
 
     .grid-juegos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 18px;
       margin-bottom: 28px;
     }
 
     .juego-card {
-      background: linear-gradient(150deg, rgba(24, 32, 52, 0.94), rgba(12, 17, 29, 0.96));
+      background: linear-gradient(155deg, rgba(24, 32, 52, 0.95), rgba(11, 16, 28, 0.98));
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .juego-card:hover {
       transform: translateY(-3px);
       border-color: var(--blue-dl);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .portada-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.12), rgba(157, 92, 255, 0.16));
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .portada-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portada-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .juego-cuerpo {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
     }
 
     .juego-meta-top {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 6px;
     }
 
     .badge-consola {
@@ -248,6 +285,17 @@
       border: 1px solid rgba(0, 242, 254, 0.35);
     }
 
+    .badge-codigo {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #ffd166;
+      background: rgba(255, 183, 3, 0.12);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+    }
+
     .badge-formato {
       font-size: 0.7rem;
       font-weight: 700;
@@ -255,11 +303,12 @@
       border-radius: 6px;
       color: #e2e8f0;
       background: rgba(255, 255, 255, 0.08);
+      margin-left: auto;
     }
 
     .juego-card h3 {
       font-size: 1.15rem;
-      margin-bottom: 6px;
+      line-height: 1.25;
     }
 
     .juego-card p {
@@ -268,28 +317,110 @@
       line-height: 1.45;
     }
 
-    .juego-acciones {
+    .links-seccion {
+      padding: 0 18px 18px;
       display: flex;
-      gap: 8px;
-      align-items: center;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .btn-descargar-juego {
-      flex: 1;
-      display: inline-flex;
-      justify-content: space-between;
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .btn-link-tipo {
+      display: flex;
       align-items: center;
-      padding: 10px 14px;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 11px;
       border-radius: 10px;
       text-decoration: none;
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-link-tipo:hover {
+      transform: translateY(-1px);
+    }
+
+    .tipo-base {
+      border-color: rgba(0, 242, 254, 0.45);
+      background: rgba(0, 242, 254, 0.14);
+      color: #8bf9ff;
+    }
+
+    .tipo-update {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: #93dcff;
+    }
+
+    .tipo-dlc {
+      border-color: rgba(157, 92, 255, 0.48);
+      background: rgba(157, 92, 255, 0.16);
+      color: #d6bcff;
+    }
+
+    .tipo-extras {
+      border-color: rgba(0, 229, 160, 0.45);
+      background: rgba(0, 229, 160, 0.14);
+      color: #7df7cf;
+    }
+
+    .tipo-backport {
+      border-color: rgba(255, 183, 3, 0.48);
+      background: rgba(255, 183, 3, 0.14);
+      color: #ffe08a;
+    }
+
+    .tipo-extra_custom {
+      grid-column: 1 / -1;
+      border-color: rgba(255, 42, 133, 0.45);
+      background: rgba(255, 42, 133, 0.14);
+      color: #ffb3d4;
+    }
+
+    .sin-enlaces {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      text-align: center;
+    }
+
+    .juego-acciones-admin {
+      display: flex;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn-editar {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 242, 254, 0.4);
+      background: rgba(0, 242, 254, 0.12);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-editar:hover {
+      background: var(--cyan);
       color: #050914;
-      background: linear-gradient(90deg, var(--cyan), #a5b4fc);
     }
 
     .btn-eliminar {
-      padding: 9px 11px;
+      padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid rgba(255, 42, 133, 0.45);
       background: rgba(255, 42, 133, 0.15);
@@ -360,7 +491,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 560px;
+      max-width: 640px;
       max-height: 92vh;
       overflow-y: auto;
       background: #0f1626;
@@ -453,6 +584,26 @@
       gap: 10px;
     }
 
+    .fila-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grupo-enlaces-form {
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(6, 9, 16, 0.55);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .grupo-enlaces-form h4 {
+      font-size: 0.84rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
     .btn-primario {
       width: 100%;
       padding: 10px 14px;
@@ -462,6 +613,19 @@
       color: #050914;
       font-weight: 800;
       font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-cancelar-edicion {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -508,9 +672,14 @@
       margin-top: 8px;
     }
 
-    @media (max-width: 600px) {
-      .fila-2 {
+    @media (max-width: 640px) {
+      .fila-2,
+      .fila-3,
+      .links-grid {
         grid-template-columns: 1fr;
+      }
+      .tipo-extra_custom {
+        grid-column: auto;
       }
     }
   </style>
@@ -522,7 +691,7 @@
         <img src="./Logo.png" alt="Logo LaCuevaGeek2025" class="logo-img">
         <div>
           <h1 class="titulo-canal">Descargas de Juegos</h1>
-          <p class="subtitulo">Catálogo por consola y ROMs · LaCuevaGeek2025</p>
+          <p class="subtitulo">Catálogo por consola, códigos y paquetes · LaCuevaGeek2025</p>
         </div>
       </div>
       <a href="./index.html" class="btn-volver">&#8592; Volver al Host</a>
@@ -536,7 +705,7 @@
       <div class="consolas-tabs" id="consolas-tabs"></div>
 
       <div class="barra-filtro">
-        <input type="search" id="buscar-juego" class="input-buscar" placeholder="Buscar juego, ROM, formato o región..." autocomplete="off">
+        <input type="search" id="buscar-juego" class="input-buscar" placeholder="Buscar juego, código (CUSA, BLUS, CUSA...), formato o descripción..." autocomplete="off">
         <span class="contador-juegos" id="contador-juegos">0 títulos</span>
       </div>
     </section>
@@ -572,38 +741,79 @@
 
       <div id="panel-admin" hidden>
         <div class="tabs-admin">
-          <button type="button" class="tab-admin activa" data-tab="juego">+ Agregar Juego / ROM</button>
-          <button type="button" class="tab-admin" data-tab="consola">+ Agregar Consola</button>
+          <button type="button" class="tab-admin activa" data-tab="juego" id="tab-admin-juego">+ Agregar / Editar Juego</button>
+          <button type="button" class="tab-admin" data-tab="consola" id="tab-admin-consola">+ Agregar Consola</button>
         </div>
 
         <form id="form-juego">
-          <div class="fila-2">
+          <input type="hidden" id="juego-edit-id">
+
+          <div class="fila-3">
             <div class="campo">
               <label for="juego-consola">Consola</label>
               <select id="juego-consola" required></select>
             </div>
             <div class="campo">
+              <label for="juego-codigo">Código del juego</label>
+              <input type="text" id="juego-codigo" placeholder="Ej: CUSA08966">
+            </div>
+            <div class="campo">
               <label for="juego-formato">Formato</label>
-              <input type="text" id="juego-formato" placeholder="PKG, ISO, NSP, XCI, RVZ" required>
+              <input type="text" id="juego-formato" placeholder="PKG, ISO, NSP, XCI" required>
             </div>
           </div>
 
           <div class="campo">
-            <label for="juego-titulo">Nombre del juego / ROM</label>
-            <input type="text" id="juego-titulo" placeholder="Ej: Super Mario Galaxy" required>
+            <label for="juego-titulo">Nombre del juego</label>
+            <input type="text" id="juego-titulo" placeholder="Ej: Days Gone" required>
           </div>
 
           <div class="campo">
-            <label for="juego-desc">Notas / Región / Tamaño</label>
-            <textarea id="juego-desc" rows="2" placeholder="Ej: USA · Respaldo de copia personal"></textarea>
+            <label for="juego-portada">URL o ruta de portada</label>
+            <input type="url" id="juego-portada" placeholder="https://... o ./portadas/days-gone.jpg">
           </div>
 
           <div class="campo">
-            <label for="juego-url">Enlace de descarga</label>
-            <input type="url" id="juego-url" placeholder="https://..." required>
+            <label for="juego-desc">Descripción / Región / Notas</label>
+            <textarea id="juego-desc" rows="2" placeholder="Ej: USA · Español latino · Respaldo personal"></textarea>
           </div>
 
-          <button type="submit" class="btn-primario">Guardar juego / ROM</button>
+          <div class="grupo-enlaces-form">
+            <h4>Enlaces de descarga (deja vacío los que no apliquen)</h4>
+            <div class="fila-2">
+              <div class="campo">
+                <label for="link-base">Base</label>
+                <input type="url" id="link-base" placeholder="https://...">
+              </div>
+              <div class="campo">
+                <label for="link-update">Update</label>
+                <input type="url" id="link-update" placeholder="https://...">
+              </div>
+              <div class="campo">
+                <label for="link-dlc">DLC</label>
+                <input type="url" id="link-dlc" placeholder="https://...">
+              </div>
+              <div class="campo">
+                <label for="link-extras">Extras</label>
+                <input type="url" id="link-extras" placeholder="https://...">
+              </div>
+              <div class="campo">
+                <label for="link-backport">Backport</label>
+                <input type="url" id="link-backport" placeholder="https://...">
+              </div>
+              <div class="campo">
+                <label for="link-extra-label">Etiqueta extra (opcional)</label>
+                <input type="text" id="link-extra-label" placeholder="Ej: Fix / Español">
+              </div>
+            </div>
+            <div class="campo" style="margin-bottom:0;">
+              <label for="link-extra-url">URL extra (opcional)</label>
+              <input type="url" id="link-extra-url" placeholder="https://...">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primario" id="btn-guardar-juego">Guardar juego en catálogo</button>
+          <button type="button" class="btn-cancelar-edicion" id="btn-cancelar-edicion" hidden>Cancelar edición</button>
         </form>
 
         <form id="form-consola" hidden>
@@ -618,6 +828,8 @@
 
         <div class="acciones-json">
           <button type="button" class="btn-sec" id="btn-exportar">&#11015; Exportar juegos.json</button>
+          <button type="button" class="btn-sec" id="btn-importar-trigger">&#11014; Importar JSON</button>
+          <input type="file" id="input-importar-json" accept="application/json,.json" hidden>
           <button type="button" class="btn-peligro" id="btn-logout">Cerrar sesión</button>
         </div>
       </div>
@@ -628,9 +840,17 @@
     (function () {
       const ADMIN_USER = 'admin';
       const ADMIN_PASS = 'cueva2025';
-      const STORAGE_KEY = 'lcg_juegos_catalogo_v1';
+      const STORAGE_KEY = 'lcg_juegos_catalogo_v2';
+      const LEGACY_STORAGE_KEY = 'lcg_juegos_catalogo_v1';
 
       const CONSOLAS_BASE = ['PS3', 'PS4', 'PS5', 'XBOX 360', 'WII', 'SWITCH 1'];
+      const TIPOS_ENLACE = [
+        { key: 'base', label: 'Base', icon: '&#128230;' },
+        { key: 'update', label: 'Update', icon: '&#11014;' },
+        { key: 'dlc', label: 'DLC', icon: '&#127918;' },
+        { key: 'extras', label: 'Extras', icon: '&#10024;' },
+        { key: 'backport', label: 'Backport', icon: '&#128295;' }
+      ];
 
       let estado = {
         consolas: [...CONSOLAS_BASE],
@@ -657,21 +877,108 @@
       const formConsola = document.getElementById('form-consola');
       const msgAdmin = document.getElementById('msg-admin');
       const btnExportar = document.getElementById('btn-exportar');
+      const btnImportarTrigger = document.getElementById('btn-importar-trigger');
+      const inputImportarJson = document.getElementById('input-importar-json');
       const btnLogout = document.getElementById('btn-logout');
+      const btnGuardarJuego = document.getElementById('btn-guardar-juego');
+      const btnCancelarEdicion = document.getElementById('btn-cancelar-edicion');
+      const editIdInput = document.getElementById('juego-edit-id');
+
+      const escapeHtml = (str = '') =>
+        String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      const sanitizeUrl = (url = '') => {
+        const trimmed = String(url).trim();
+        if (!trimmed) return '';
+        if (/^(https?:\/\/|\.\/|\/)/i.test(trimmed)) return trimmed;
+        return '';
+      };
+
+      const normalizarJuego = (j) => {
+        const enlacesRaw = j?.enlaces && typeof j.enlaces === 'object' ? j.enlaces : {};
+        const enlaces = {
+          base: sanitizeUrl(enlacesRaw.base || j?.url || ''),
+          update: sanitizeUrl(enlacesRaw.update || ''),
+          dlc: sanitizeUrl(enlacesRaw.dlc || ''),
+          extras: sanitizeUrl(enlacesRaw.extras || ''),
+          backport: sanitizeUrl(enlacesRaw.backport || '')
+        };
+        const extraCustomUrl = sanitizeUrl(enlacesRaw.extraCustomUrl || j?.extraCustomUrl || '');
+        const extraCustomLabel = String(enlacesRaw.extraCustomLabel || j?.extraCustomLabel || '').trim();
+
+        return {
+          id: j?.id || ('game_' + Math.random().toString(36).slice(2, 9)),
+          consola: String(j?.consola || 'PS4').trim().toUpperCase(),
+          codigo: String(j?.codigo || '').trim().toUpperCase(),
+          formato: String(j?.formato || 'PKG').trim().toUpperCase(),
+          titulo: String(j?.titulo || 'Sin título').trim(),
+          portada: sanitizeUrl(j?.portada || ''),
+          desc: String(j?.desc || '').trim(),
+          enlaces: {
+            ...enlaces,
+            extraCustomLabel,
+            extraCustomUrl
+          }
+        };
+      };
+
+      const normalizarEstado = (raw) => {
+        const juegos = Array.isArray(raw?.juegos) ? raw.juegos.map(normalizarJuego) : [];
+        const consolasSet = new Set([
+          ...CONSOLAS_BASE,
+          ...(Array.isArray(raw?.consolas) ? raw.consolas.map((c) => String(c).trim().toUpperCase()) : []),
+          ...juegos.map((j) => j.consola)
+        ]);
+        return {
+          consolas: Array.from(consolasSet).filter(Boolean),
+          juegos
+        };
+      };
 
       const guardarLocal = () => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
       };
 
-      const normalizarEstado = (raw) => {
-        const consolasSet = new Set([
-          ...CONSOLAS_BASE,
-          ...(Array.isArray(raw?.consolas) ? raw.consolas : [])
-        ]);
-        return {
-          consolas: Array.from(consolasSet),
-          juegos: Array.isArray(raw?.juegos) ? raw.juegos : []
-        };
+      const mostrarMsgAdmin = (texto) => {
+        msgAdmin.textContent = texto;
+        msgAdmin.hidden = false;
+      };
+
+      const resetearFormularioJuego = () => {
+        formJuego.reset();
+        editIdInput.value = '';
+        btnGuardarJuego.textContent = 'Guardar juego en catálogo';
+        btnCancelarEdicion.hidden = true;
+      };
+
+      const cargarJuegoEnFormulario = (juego) => {
+        document.querySelectorAll('.tab-admin').forEach((t) => t.classList.toggle('activa', t.dataset.tab === 'juego'));
+        formJuego.hidden = false;
+        formConsola.hidden = true;
+
+        editIdInput.value = juego.id;
+        document.getElementById('juego-consola').value = juego.consola;
+        document.getElementById('juego-codigo').value = juego.codigo || '';
+        document.getElementById('juego-formato').value = juego.formato || '';
+        document.getElementById('juego-titulo').value = juego.titulo || '';
+        document.getElementById('juego-portada').value = juego.portada || '';
+        document.getElementById('juego-desc').value = juego.desc || '';
+        document.getElementById('link-base').value = juego.enlaces?.base || '';
+        document.getElementById('link-update').value = juego.enlaces?.update || '';
+        document.getElementById('link-dlc').value = juego.enlaces?.dlc || '';
+        document.getElementById('link-extras').value = juego.enlaces?.extras || '';
+        document.getElementById('link-backport').value = juego.enlaces?.backport || '';
+        document.getElementById('link-extra-label').value = juego.enlaces?.extraCustomLabel || '';
+        document.getElementById('link-extra-url').value = juego.enlaces?.extraCustomUrl || '';
+
+        btnGuardarJuego.textContent = 'Actualizar juego';
+        btnCancelarEdicion.hidden = false;
+        actualizarVistaAdmin();
+        modal.hidden = false;
       };
 
       const renderTabs = () => {
@@ -691,6 +998,7 @@
           tabsEl.appendChild(btn);
         });
 
+        const valorActual = selectConsolaEl.value;
         selectConsolaEl.innerHTML = '';
         estado.consolas.forEach((c) => {
           const opt = document.createElement('option');
@@ -698,13 +1006,16 @@
           opt.textContent = c;
           selectConsolaEl.appendChild(opt);
         });
+        if (estado.consolas.includes(valorActual)) {
+          selectConsolaEl.value = valorActual;
+        }
       };
 
       const renderJuegos = () => {
         const q = (buscarEl.value || '').trim().toLowerCase();
         const filtrados = estado.juegos.filter((j) => {
           const matchConsola = consolaActiva === 'TODAS' || j.consola === consolaActiva;
-          const texto = `${j.titulo} ${j.consola} ${j.formato} ${j.desc || ''}`.toLowerCase();
+          const texto = `${j.titulo} ${j.codigo} ${j.consola} ${j.formato} ${j.desc || ''}`.toLowerCase();
           const matchTexto = !q || texto.includes(q);
           return matchConsola && matchTexto;
         });
@@ -713,34 +1024,90 @@
         filtrados.forEach((j) => {
           const card = document.createElement('article');
           card.className = 'juego-card';
-          card.innerHTML = `
-            <div>
-              <div class="juego-meta-top">
-                <span class="badge-consola">${j.consola}</span>
-                <span class="badge-formato">${j.formato}</span>
-              </div>
-              <h3>${j.titulo}</h3>
-              <p>${j.desc || 'Respaldo / ROM disponible para descarga.'}</p>
-            </div>
-            <div class="juego-acciones">
-              <a href="${j.url}" class="btn-descargar-juego" target="_blank" rel="noopener noreferrer">
-                <span>Obtener enlace</span>
+
+          const botonesEnlaces = [];
+          TIPOS_ENLACE.forEach(({ key, label, icon }) => {
+            const url = j.enlaces?.[key];
+            if (url) {
+              botonesEnlaces.push(`
+                <a href="${escapeHtml(url)}" class="btn-link-tipo tipo-${key}" target="_blank" rel="noopener noreferrer">
+                  <span>${icon} ${label}</span>
+                  <span>&#10140;</span>
+                </a>
+              `);
+            }
+          });
+
+          if (j.enlaces?.extraCustomUrl) {
+            const etiqueta = j.enlaces.extraCustomLabel || 'Extra';
+            botonesEnlaces.push(`
+              <a href="${escapeHtml(j.enlaces.extraCustomUrl)}" class="btn-link-tipo tipo-extra_custom" target="_blank" rel="noopener noreferrer">
+                <span>&#128279; ${escapeHtml(etiqueta)}</span>
                 <span>&#10140;</span>
               </a>
+            `);
+          }
+
+          card.innerHTML = `
+            <div>
+              <div class="portada-wrap">
+                ${
+                  j.portada
+                    ? `<img src="${escapeHtml(j.portada)}" alt="Portada de ${escapeHtml(j.titulo)}" class="portada-img" loading="lazy">`
+                    : `<div class="portada-fallback"><strong>Sin portada</strong><span>${escapeHtml(j.codigo || j.consola)}</span></div>`
+                }
+              </div>
+              <div class="juego-cuerpo">
+                <div class="juego-meta-top">
+                  <span class="badge-consola">${escapeHtml(j.consola)}</span>
+                  ${j.codigo ? `<span class="badge-codigo">${escapeHtml(j.codigo)}</span>` : ''}
+                  <span class="badge-formato">${escapeHtml(j.formato)}</span>
+                </div>
+                <h3>${escapeHtml(j.titulo)}</h3>
+                <p>${escapeHtml(j.desc || 'Respaldo / ROM disponible para descarga.')}</p>
+              </div>
+            </div>
+            <div class="links-seccion">
+              ${
+                botonesEnlaces.length
+                  ? `<div class="links-grid">${botonesEnlaces.join('')}</div>`
+                  : `<div class="sin-enlaces">Sin enlaces cargados aún</div>`
+              }
+              <div class="juego-acciones-admin" data-admin-actions></div>
             </div>
           `;
 
+          const imgEl = card.querySelector('.portada-img');
+          if (imgEl) {
+            imgEl.addEventListener('error', () => {
+              const wrap = imgEl.parentElement;
+              if (wrap) {
+                wrap.innerHTML = `<div class="portada-fallback"><strong>Portada no disponible</strong><span>${escapeHtml(j.codigo || j.consola)}</span></div>`;
+              }
+            });
+          }
+
           if (isAdmin) {
-            const del = document.createElement('button');
-            del.type = 'button';
-            del.className = 'btn-eliminar';
-            del.textContent = 'Borrar';
-            del.addEventListener('click', () => {
+            const actionsWrap = card.querySelector('[data-admin-actions]');
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn-editar';
+            editBtn.textContent = 'Editar';
+            editBtn.addEventListener('click', () => cargarJuegoEnFormulario(j));
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn-eliminar';
+            delBtn.textContent = 'Borrar';
+            delBtn.addEventListener('click', () => {
               estado.juegos = estado.juegos.filter((item) => item.id !== j.id);
               guardarLocal();
               renderJuegos();
             });
-            card.querySelector('.juego-acciones').appendChild(del);
+
+            actionsWrap.appendChild(editBtn);
+            actionsWrap.appendChild(delBtn);
           }
 
           gridEl.appendChild(card);
@@ -774,6 +1141,8 @@
         if (e.target === modal) modal.hidden = true;
       });
 
+      btnCancelarEdicion.addEventListener('click', resetearFormularioJuego);
+
       formLogin.addEventListener('submit', (e) => {
         e.preventDefault();
         const u = document.getElementById('user-admin').value.trim();
@@ -793,25 +1162,44 @@
       btnLogout.addEventListener('click', () => {
         isAdmin = false;
         sessionStorage.removeItem('lcg_admin_ok');
+        resetearFormularioJuego();
         actualizarVistaAdmin();
         renderJuegos();
       });
 
       formJuego.addEventListener('submit', (e) => {
         e.preventDefault();
-        estado.juegos.unshift({
-          id: 'game_' + Date.now(),
+        const editId = editIdInput.value.trim();
+        const juegoData = normalizarJuego({
+          id: editId || ('game_' + Date.now()),
           consola: document.getElementById('juego-consola').value,
+          codigo: document.getElementById('juego-codigo').value.trim().toUpperCase(),
           formato: document.getElementById('juego-formato').value.trim().toUpperCase(),
           titulo: document.getElementById('juego-titulo').value.trim(),
+          portada: document.getElementById('juego-portada').value.trim(),
           desc: document.getElementById('juego-desc').value.trim(),
-          url: document.getElementById('juego-url').value.trim()
+          enlaces: {
+            base: document.getElementById('link-base').value.trim(),
+            update: document.getElementById('link-update').value.trim(),
+            dlc: document.getElementById('link-dlc').value.trim(),
+            extras: document.getElementById('link-extras').value.trim(),
+            backport: document.getElementById('link-backport').value.trim(),
+            extraCustomLabel: document.getElementById('link-extra-label').value.trim(),
+            extraCustomUrl: document.getElementById('link-extra-url').value.trim()
+          }
         });
+
+        if (editId) {
+          estado.juegos = estado.juegos.map((item) => (item.id === editId ? juegoData : item));
+          mostrarMsgAdmin('Juego actualizado. Exporta juegos.json para publicarlo.');
+        } else {
+          estado.juegos.unshift(juegoData);
+          mostrarMsgAdmin('Juego guardado. Exporta juegos.json para publicarlo.');
+        }
+
         guardarLocal();
         renderJuegos();
-        formJuego.reset();
-        msgAdmin.textContent = 'Juego guardado. Exporta juegos.json para publicarlo.';
-        msgAdmin.hidden = false;
+        resetearFormularioJuego();
       });
 
       formConsola.addEventListener('submit', (e) => {
@@ -823,8 +1211,7 @@
           renderTabs();
           renderJuegos();
           formConsola.reset();
-          msgAdmin.textContent = `Consola "${nombre}" agregada.`;
-          msgAdmin.hidden = false;
+          mostrarMsgAdmin(`Consola "${nombre}" agregada.`);
         }
       });
 
@@ -838,11 +1225,33 @@
         URL.revokeObjectURL(url);
       });
 
+      btnImportarTrigger.addEventListener('click', () => inputImportarJson.click());
+      inputImportarJson.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            estado = normalizarEstado(parsed);
+            guardarLocal();
+            renderTabs();
+            renderJuegos();
+            mostrarMsgAdmin('Catálogo JSON importado correctamente.');
+          } catch {
+            mostrarMsgAdmin('Error: el archivo JSON no es válido.');
+          }
+        };
+        reader.readAsText(file);
+        inputImportarJson.value = '';
+      });
+
       buscarEl.addEventListener('input', renderJuegos);
 
-      // Carga inicial desde localStorage y luego intenta juegos.json
+      // Carga inicial desde localStorage (v2 o v1 heredado) y luego intenta juegos.json
       try {
-        const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        const rawLocal = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || 'null';
+        const local = JSON.parse(rawLocal);
         if (local) estado = normalizarEstado(local);
       } catch {}
 
