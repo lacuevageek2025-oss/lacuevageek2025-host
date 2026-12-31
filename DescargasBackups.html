@@ -253,11 +253,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       padding: 12px;
       text-align: center;
+      word-break: break-all;
     }
 
     .juego-cuerpo {
@@ -350,42 +351,12 @@
       transform: translateY(-1px);
     }
 
-    .tipo-base {
-      border-color: rgba(0, 242, 254, 0.45);
-      background: rgba(0, 242, 254, 0.14);
-      color: #8bf9ff;
-    }
-
-    .tipo-update {
-      border-color: rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.14);
-      color: #93dcff;
-    }
-
-    .tipo-dlc {
-      border-color: rgba(157, 92, 255, 0.48);
-      background: rgba(157, 92, 255, 0.16);
-      color: #d6bcff;
-    }
-
-    .tipo-extras {
-      border-color: rgba(0, 229, 160, 0.45);
-      background: rgba(0, 229, 160, 0.14);
-      color: #7df7cf;
-    }
-
-    .tipo-backport {
-      border-color: rgba(255, 183, 3, 0.48);
-      background: rgba(255, 183, 3, 0.14);
-      color: #ffe08a;
-    }
-
-    .tipo-extra_custom {
-      grid-column: 1 / -1;
-      border-color: rgba(255, 42, 133, 0.45);
-      background: rgba(255, 42, 133, 0.14);
-      color: #ffb3d4;
-    }
+    .tipo-base { border-color: rgba(0, 242, 254, 0.45); background: rgba(0, 242, 254, 0.14); color: #8bf9ff; }
+    .tipo-update { border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14); color: #93dcff; }
+    .tipo-dlc { border-color: rgba(157, 92, 255, 0.48); background: rgba(157, 92, 255, 0.16); color: #d6bcff; }
+    .tipo-extras { border-color: rgba(0, 229, 160, 0.45); background: rgba(0, 229, 160, 0.14); color: #7df7cf; }
+    .tipo-backport { border-color: rgba(255, 183, 3, 0.48); background: rgba(255, 183, 3, 0.14); color: #ffe08a; }
+    .tipo-extra_custom { grid-column: 1 / -1; border-color: rgba(255, 42, 133, 0.45); background: rgba(255, 42, 133, 0.14); color: #ffb3d4; }
 
     .sin-enlaces {
       font-size: 0.8rem;
@@ -456,6 +427,12 @@
       color: var(--text-muted);
     }
 
+    .footer-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .btn-admin {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -472,7 +449,6 @@
       color: var(--cyan);
     }
 
-    /* Modal Admin */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -558,6 +534,11 @@
       font-size: 0.78rem;
       color: #cbd5e1;
       font-weight: 600;
+    }
+
+    .campo small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
     .campo input,
@@ -705,7 +686,7 @@
       <div class="consolas-tabs" id="consolas-tabs"></div>
 
       <div class="barra-filtro">
-        <input type="search" id="buscar-juego" class="input-buscar" placeholder="Buscar juego, código (CUSA, BLUS, CUSA...), formato o descripción..." autocomplete="off">
+        <input type="search" id="buscar-juego" class="input-buscar" placeholder="Buscar juego, código (CUSA, BLUS...), formato o descripción..." autocomplete="off">
         <span class="contador-juegos" id="contador-juegos">0 títulos</span>
       </div>
     </section>
@@ -714,8 +695,11 @@
     <div class="vacio" id="estado-vacio" hidden>No hay juegos registrados para esta consola o búsqueda.</div>
 
     <footer>
-      <span>LaCuevaGeek2025 · Catálogo de respaldos</span>
-      <button type="button" class="btn-admin" id="btn-abrir-admin">&#128274; Admin Juegos / Consolas</button>
+      <span id="ruta-portadas-footer">Portadas base: ./portadas/</span>
+      <div class="footer-acciones">
+        <button type="button" class="btn-admin" id="btn-config-portadas">&#128444; Dirección de portadas</button>
+        <button type="button" class="btn-admin" id="btn-abrir-admin">&#128274; Admin Juegos / Consolas</button>
+      </div>
     </footer>
   </main>
 
@@ -743,6 +727,7 @@
         <div class="tabs-admin">
           <button type="button" class="tab-admin activa" data-tab="juego" id="tab-admin-juego">+ Agregar / Editar Juego</button>
           <button type="button" class="tab-admin" data-tab="consola" id="tab-admin-consola">+ Agregar Consola</button>
+          <button type="button" class="tab-admin" data-tab="portadas" id="tab-admin-portadas">Dirección Portadas</button>
         </div>
 
         <form id="form-juego">
@@ -769,8 +754,9 @@
           </div>
 
           <div class="campo">
-            <label for="juego-portada">URL o ruta de portada</label>
-            <input type="url" id="juego-portada" placeholder="https://... o ./portadas/days-gone.jpg">
+            <label for="juego-portada">Archivo o dirección de portada</label>
+            <input type="text" id="juego-portada" placeholder="Ej: days-gone.jpg o https://cdn.ejemplo.com/portadas/dg.jpg">
+            <small>Si escribes solo el nombre o subruta, se combina con la dirección base de portadas.</small>
           </div>
 
           <div class="campo">
@@ -824,6 +810,15 @@
           <button type="submit" class="btn-primario">Agregar consola</button>
         </form>
 
+        <form id="form-portadas" hidden>
+          <div class="campo">
+            <label for="input-portadas-base">Dirección base de portadas</label>
+            <input type="text" id="input-portadas-base" placeholder="./portadas/ o https://tu-dominio.com/covers/" required>
+            <small>Se guarda en tu navegador y se incluye al exportar <code>juegos.json</code>.</small>
+          </div>
+          <button type="submit" class="btn-primario">Guardar dirección de portadas</button>
+        </form>
+
         <div class="msg-ok" id="msg-admin" hidden></div>
 
         <div class="acciones-json">
@@ -840,8 +835,9 @@
     (function () {
       const ADMIN_USER = 'admin';
       const ADMIN_PASS = 'cueva2025';
-      const STORAGE_KEY = 'lcg_juegos_catalogo_v2';
-      const LEGACY_STORAGE_KEY = 'lcg_juegos_catalogo_v1';
+      const STORAGE_KEY = 'lcg_juegos_catalogo_v3';
+      const LEGACY_KEYS = ['lcg_juegos_catalogo_v2', 'lcg_juegos_catalogo_v1'];
+      const DEFAULT_PORTADAS_BASE = './portadas/';
 
       const CONSOLAS_BASE = ['PS3', 'PS4', 'PS5', 'XBOX 360', 'WII', 'SWITCH 1'];
       const TIPOS_ENLACE = [
@@ -853,6 +849,7 @@
       ];
 
       let estado = {
+        portadasBase: DEFAULT_PORTADAS_BASE,
         consolas: [...CONSOLAS_BASE],
         juegos: []
       };
@@ -866,15 +863,19 @@
       const contadorEl = document.getElementById('contador-juegos');
       const buscarEl = document.getElementById('buscar-juego');
       const selectConsolaEl = document.getElementById('juego-consola');
+      const footerPortadasEl = document.getElementById('ruta-portadas-footer');
 
       const modal = document.getElementById('modal-admin');
       const btnAbrir = document.getElementById('btn-abrir-admin');
+      const btnConfigPortadas = document.getElementById('btn-config-portadas');
       const btnCerrar = document.getElementById('btn-cerrar-admin');
       const formLogin = document.getElementById('form-login');
       const panelAdmin = document.getElementById('panel-admin');
       const errLogin = document.getElementById('err-login');
       const formJuego = document.getElementById('form-juego');
       const formConsola = document.getElementById('form-consola');
+      const formPortadas = document.getElementById('form-portadas');
+      const inputPortadasBase = document.getElementById('input-portadas-base');
       const msgAdmin = document.getElementById('msg-admin');
       const btnExportar = document.getElementById('btn-exportar');
       const btnImportarTrigger = document.getElementById('btn-importar-trigger');
@@ -891,23 +892,40 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
 
-      const sanitizeUrl = (url = '') => {
+      const sanitizeHref = (url = '') => {
         const trimmed = String(url).trim();
         if (!trimmed) return '';
-        if (/^(https?:\/\/|\.\/|\/)/i.test(trimmed)) return trimmed;
+        if (/^(https?:\/\/|\.\/|\.\.\/|\/)/i.test(trimmed)) return trimmed;
         return '';
+      };
+
+      const normalizarBasePortadas = (base = '') => {
+        const trimmed = String(base || '').trim();
+        if (!trimmed) return DEFAULT_PORTADAS_BASE;
+        if (/^(https?:\/\/|\.\/|\.\.\/|\/|data:image\/)/i.test(trimmed)) {
+          return trimmed.endsWith('/') || trimmed.startsWith('data:image/') ? trimmed : trimmed + '/';
+        }
+        return './' + trimmed.replace(/^\/+/, '').replace(/\/?$/, '/');
+      };
+
+      const resolverPortada = (portada = '', base = estado.portadasBase) => {
+        const raw = String(portada || '').trim();
+        if (!raw) return '';
+        if (/^(https?:\/\/|data:image\/)/i.test(raw)) return raw;
+        if (/^(\.\/|\.\.\/|\/)/.test(raw)) return raw;
+        return normalizarBasePortadas(base) + raw.replace(/^\/+/, '');
       };
 
       const normalizarJuego = (j) => {
         const enlacesRaw = j?.enlaces && typeof j.enlaces === 'object' ? j.enlaces : {};
         const enlaces = {
-          base: sanitizeUrl(enlacesRaw.base || j?.url || ''),
-          update: sanitizeUrl(enlacesRaw.update || ''),
-          dlc: sanitizeUrl(enlacesRaw.dlc || ''),
-          extras: sanitizeUrl(enlacesRaw.extras || ''),
-          backport: sanitizeUrl(enlacesRaw.backport || '')
+          base: sanitizeHref(enlacesRaw.base || j?.url || ''),
+          update: sanitizeHref(enlacesRaw.update || ''),
+          dlc: sanitizeHref(enlacesRaw.dlc || ''),
+          extras: sanitizeHref(enlacesRaw.extras || ''),
+          backport: sanitizeHref(enlacesRaw.backport || '')
         };
-        const extraCustomUrl = sanitizeUrl(enlacesRaw.extraCustomUrl || j?.extraCustomUrl || '');
+        const extraCustomUrl = sanitizeHref(enlacesRaw.extraCustomUrl || j?.extraCustomUrl || '');
         const extraCustomLabel = String(enlacesRaw.extraCustomLabel || j?.extraCustomLabel || '').trim();
 
         return {
@@ -916,7 +934,7 @@
           codigo: String(j?.codigo || '').trim().toUpperCase(),
           formato: String(j?.formato || 'PKG').trim().toUpperCase(),
           titulo: String(j?.titulo || 'Sin título').trim(),
-          portada: sanitizeUrl(j?.portada || ''),
+          portada: String(j?.portada || '').trim(),
           desc: String(j?.desc || '').trim(),
           enlaces: {
             ...enlaces,
@@ -934,6 +952,7 @@
           ...juegos.map((j) => j.consola)
         ]);
         return {
+          portadasBase: normalizarBasePortadas(raw?.portadasBase || DEFAULT_PORTADAS_BASE),
           consolas: Array.from(consolasSet).filter(Boolean),
           juegos
         };
@@ -948,6 +967,16 @@
         msgAdmin.hidden = false;
       };
 
+      const activarTabAdmin = (modo) => {
+        document.querySelectorAll('.tab-admin').forEach((t) => t.classList.toggle('activa', t.dataset.tab === modo));
+        formJuego.hidden = modo !== 'juego';
+        formConsola.hidden = modo !== 'consola';
+        formPortadas.hidden = modo !== 'portadas';
+        if (modo === 'portadas') {
+          inputPortadasBase.value = estado.portadasBase;
+        }
+      };
+
       const resetearFormularioJuego = () => {
         formJuego.reset();
         editIdInput.value = '';
@@ -956,10 +985,7 @@
       };
 
       const cargarJuegoEnFormulario = (juego) => {
-        document.querySelectorAll('.tab-admin').forEach((t) => t.classList.toggle('activa', t.dataset.tab === 'juego'));
-        formJuego.hidden = false;
-        formConsola.hidden = true;
-
+        activarTabAdmin('juego');
         editIdInput.value = juego.id;
         document.getElementById('juego-consola').value = juego.consola;
         document.getElementById('juego-codigo').value = juego.codigo || '';
@@ -1012,6 +1038,8 @@
       };
 
       const renderJuegos = () => {
+        footerPortadasEl.textContent = `Portadas base: ${estado.portadasBase}`;
+
         const q = (buscarEl.value || '').trim().toLowerCase();
         const filtrados = estado.juegos.filter((j) => {
           const matchConsola = consolaActiva === 'TODAS' || j.consola === consolaActiva;
@@ -1024,6 +1052,8 @@
         filtrados.forEach((j) => {
           const card = document.createElement('article');
           card.className = 'juego-card';
+
+          const srcPortada = resolverPortada(j.portada, estado.portadasBase);
 
           const botonesEnlaces = [];
           TIPOS_ENLACE.forEach(({ key, label, icon }) => {
@@ -1052,8 +1082,8 @@
             <div>
               <div class="portada-wrap">
                 ${
-                  j.portada
-                    ? `<img src="${escapeHtml(j.portada)}" alt="Portada de ${escapeHtml(j.titulo)}" class="portada-img" loading="lazy">`
+                  srcPortada
+                    ? `<img src="${escapeHtml(srcPortada)}" alt="Portada de ${escapeHtml(j.titulo)}" class="portada-img" loading="lazy">`
                     : `<div class="portada-fallback"><strong>Sin portada</strong><span>${escapeHtml(j.codigo || j.consola)}</span></div>`
                 }
               </div>
@@ -1082,7 +1112,7 @@
             imgEl.addEventListener('error', () => {
               const wrap = imgEl.parentElement;
               if (wrap) {
-                wrap.innerHTML = `<div class="portada-fallback"><strong>Portada no disponible</strong><span>${escapeHtml(j.codigo || j.consola)}</span></div>`;
+                wrap.innerHTML = `<div class="portada-fallback"><strong>No cargó la portada</strong><span>${escapeHtml(srcPortada)}</span></div>`;
               }
             });
           }
@@ -1123,19 +1153,20 @@
       };
 
       document.querySelectorAll('.tab-admin').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.tab-admin').forEach((t) => t.classList.remove('activa'));
-          tab.classList.add('activa');
-          const modo = tab.dataset.tab;
-          formJuego.hidden = modo !== 'juego';
-          formConsola.hidden = modo !== 'consola';
-        });
+        tab.addEventListener('click', () => activarTabAdmin(tab.dataset.tab));
       });
 
       btnAbrir.addEventListener('click', () => {
         actualizarVistaAdmin();
         modal.hidden = false;
       });
+
+      btnConfigPortadas.addEventListener('click', () => {
+        actualizarVistaAdmin();
+        if (isAdmin) activarTabAdmin('portadas');
+        modal.hidden = false;
+      });
+
       btnCerrar.addEventListener('click', () => { modal.hidden = true; });
       modal.addEventListener('click', (e) => {
         if (e.target === modal) modal.hidden = true;
@@ -1215,6 +1246,14 @@
         }
       });
 
+      formPortadas.addEventListener('submit', (e) => {
+        e.preventDefault();
+        estado.portadasBase = normalizarBasePortadas(inputPortadasBase.value);
+        guardarLocal();
+        renderJuegos();
+        mostrarMsgAdmin(`Dirección de portadas actualizada a: ${estado.portadasBase}`);
+      });
+
       btnExportar.addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1248,9 +1287,12 @@
 
       buscarEl.addEventListener('input', renderJuegos);
 
-      // Carga inicial desde localStorage (v2 o v1 heredado) y luego intenta juegos.json
+      // Carga inicial desde localStorage (v3 o anteriores) y luego intenta juegos.json
       try {
-        const rawLocal = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || 'null';
+        const rawLocal =
+          localStorage.getItem(STORAGE_KEY) ||
+          LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean) ||
+          'null';
         const local = JSON.parse(rawLocal);
         if (local) estado = normalizarEstado(local);
       } catch {}
@@ -1261,7 +1303,7 @@
       fetch('./juegos.json?t=' + Date.now())
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-          if (data && (Array.isArray(data.juegos) || Array.isArray(data.consolas))) {
+          if (data && (Array.isArray(data.juegos) || Array.isArray(data.consolas) || data.portadasBase)) {
             estado = normalizarEstado(data);
             guardarLocal();
             renderTabs();
