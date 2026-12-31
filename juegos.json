@@ -10,6 +10,24 @@
   ],
   "juegos": [
     {
+      "id": "game_1798692369405",
+      "consola": "PS4",
+      "codigo": "CUSA15090",
+      "formato": "PKG",
+      "titulo": "Need for Speed Heat",
+      "portada": "https://www.superpsx.com/wp-content/uploads/2024/09/Need-for-Speed_-Heat-PS4-PKG.webp",
+      "desc": "Need for Speed Heat (NFS Heat) is a racing video game developed by Ghost Games and published by Electronic Arts. Released on November 8, 2019, this game is the twenty-fourth installment in the Need for Speed series. In NFS Heat, players race through an open world environment while engaging in both single-player and multiplayer modes. The NFS Heat PS4 Fake PKG and ISO are available for download, and game updates & DLC (PKG) can be installed on any exploited PlayStation 4 via USB or FTP.",
+      "enlaces": {
+        "base": "https://patrins.com/f/9352eaab7958",
+        "update": "https://patrins-ingest.219ea6d46709e3cc04e72ffa62d6beec.r2.cloudflarestorage.com/in/08b559b6e852cb9d7f6afc0b?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=424089235d536af5a178343f840d79d1%2F20261231%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261231T044547Z&X-Amz-Expires=43200&X-Amz-Signature=afac3a0bc9349df7feeb59b8fb7efb5b4676de52912a888426fb449f7ac3bf28&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22%5BSPSX%5D-Need.for.Speed.Heat.DE-CUSA15090-EUR-Update-1.07-%286.72%2B%29-PS4-OPOISSO893.pkg%22%3B%20filename%2A%3DUTF-8%27%27%255BSPSX%255D-Need.for.Speed.Heat.DE-CUSA15090-EUR-Update-1.07-%25286.72%252B%2529-PS4-OPOISSO893.pkg&response-content-type=application%2Foctet-stream&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+        "dlc": "",
+        "extras": "",
+        "backport": "",
+        "extraCustomLabel": "",
+        "extraCustomUrl": ""
+      }
+    },
+    {
       "id": "game_1798691049418",
       "consola": "PS4",
       "codigo": "CUSA00419",
