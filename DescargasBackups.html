@@ -467,7 +467,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       max-height: 92vh;
       overflow-y: auto;
       background: #0f1626;
@@ -501,18 +501,19 @@
 
     .tabs-admin {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
     }
 
     .tab-admin {
-      flex: 1;
+      flex: 1 1 140px;
       padding: 8px;
       border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(6, 9, 16, 0.8);
       color: #cbd5e1;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -695,9 +696,8 @@
     <div class="vacio" id="estado-vacio" hidden>No hay juegos registrados para esta consola o búsqueda.</div>
 
     <footer>
-      <span id="ruta-portadas-footer">Portadas base: ./portadas/</span>
+      <span>LaCuevaGeek2025 · Catálogo de respaldos</span>
       <div class="footer-acciones">
-        <button type="button" class="btn-admin" id="btn-config-portadas">&#128444; Dirección de portadas</button>
         <button type="button" class="btn-admin" id="btn-abrir-admin">&#128274; Admin Juegos / Consolas</button>
       </div>
     </footer>
@@ -725,9 +725,10 @@
 
       <div id="panel-admin" hidden>
         <div class="tabs-admin">
-          <button type="button" class="tab-admin activa" data-tab="juego" id="tab-admin-juego">+ Agregar / Editar Juego</button>
-          <button type="button" class="tab-admin" data-tab="consola" id="tab-admin-consola">+ Agregar Consola</button>
-          <button type="button" class="tab-admin" data-tab="portadas" id="tab-admin-portadas">Dirección Portadas</button>
+          <button type="button" class="tab-admin activa" data-tab="juego">+ Juego</button>
+          <button type="button" class="tab-admin" data-tab="consola">+ Consola</button>
+          <button type="button" class="tab-admin" data-tab="portadas">Portadas</button>
+          <button type="button" class="tab-admin" data-tab="github">GitHub Sync</button>
         </div>
 
         <form id="form-juego">
@@ -740,7 +741,7 @@
             </div>
             <div class="campo">
               <label for="juego-codigo">Código del juego</label>
-              <input type="text" id="juego-codigo" placeholder="Ej: CUSA08966">
+              <input type="text" id="juego-codigo" placeholder="Ej: CUSA16596">
             </div>
             <div class="campo">
               <label for="juego-formato">Formato</label>
@@ -750,18 +751,18 @@
 
           <div class="campo">
             <label for="juego-titulo">Nombre del juego</label>
-            <input type="text" id="juego-titulo" placeholder="Ej: Days Gone" required>
+            <input type="text" id="juego-titulo" placeholder="Ej: Cyberpunk 2077" required>
           </div>
 
           <div class="campo">
-            <label for="juego-portada">Archivo o dirección de portada</label>
-            <input type="text" id="juego-portada" placeholder="Ej: days-gone.jpg o https://cdn.ejemplo.com/portadas/dg.jpg">
-            <small>Si escribes solo el nombre o subruta, se combina con la dirección base de portadas.</small>
+            <label for="juego-portada">Archivo o URL de portada</label>
+            <input type="text" id="juego-portada" placeholder="Ej: cyberpunk.jpg o https://...">
+            <small>Si escribes un nombre relativo, se combina con la dirección base configurada en Portadas.</small>
           </div>
 
           <div class="campo">
             <label for="juego-desc">Descripción / Región / Notas</label>
-            <textarea id="juego-desc" rows="2" placeholder="Ej: USA · Español latino · Respaldo personal"></textarea>
+            <textarea id="juego-desc" rows="2" placeholder="Ej: USA · Español · Respaldo personal"></textarea>
           </div>
 
           <div class="grupo-enlaces-form">
@@ -798,7 +799,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-primario" id="btn-guardar-juego">Guardar juego en catálogo</button>
+          <button type="submit" class="btn-primario" id="btn-guardar-juego">Guardar juego</button>
           <button type="button" class="btn-cancelar-edicion" id="btn-cancelar-edicion" hidden>Cancelar edición</button>
         </form>
 
@@ -813,10 +814,39 @@
         <form id="form-portadas" hidden>
           <div class="campo">
             <label for="input-portadas-base">Dirección base de portadas</label>
-            <input type="text" id="input-portadas-base" placeholder="./portadas/ o https://tu-dominio.com/covers/" required>
-            <small>Se guarda en tu navegador y se incluye al exportar <code>juegos.json</code>.</small>
+            <input type="text" id="input-portadas-base" placeholder="./portadas/ o https://tu-cdn.com/covers/" required>
+            <small>Se guarda en <code>juegos.json</code> para que todas las portadas relativas carguen igual.</small>
           </div>
           <button type="submit" class="btn-primario">Guardar dirección de portadas</button>
+        </form>
+
+        <form id="form-github" hidden>
+          <div class="fila-2">
+            <div class="campo">
+              <label for="gh-owner">Owner / Usuario</label>
+              <input type="text" id="gh-owner" value="lacuevageek2025-oss" required>
+            </div>
+            <div class="campo">
+              <label for="gh-repo">Repositorio</label>
+              <input type="text" id="gh-repo" value="lacuevageek2025-host" required>
+            </div>
+          </div>
+          <div class="fila-2">
+            <div class="campo">
+              <label for="gh-branch">Rama</label>
+              <input type="text" id="gh-branch" value="main" required>
+            </div>
+            <div class="campo">
+              <label for="gh-path">Ruta del JSON</label>
+              <input type="text" id="gh-path" value="juegos.json" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="gh-token">GitHub Token (Fine-grained, Contents: Read &amp; Write)</label>
+            <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="off">
+            <small>Se guarda solo en este navegador para publicar cambios directo a <code>juegos.json</code>.</small>
+          </div>
+          <button type="submit" class="btn-primario">Guardar config y publicar juegos.json ahora</button>
         </form>
 
         <div class="msg-ok" id="msg-admin" hidden></div>
@@ -835,8 +865,9 @@
     (function () {
       const ADMIN_USER = 'admin';
       const ADMIN_PASS = 'cueva2025';
-      const STORAGE_KEY = 'lcg_juegos_catalogo_v3';
-      const LEGACY_KEYS = ['lcg_juegos_catalogo_v2', 'lcg_juegos_catalogo_v1'];
+      const STORAGE_KEY = 'lcg_juegos_catalogo_v4';
+      const LEGACY_KEYS = ['lcg_juegos_catalogo_v3', 'lcg_juegos_catalogo_v2', 'lcg_juegos_catalogo_v1'];
+      const GH_CONFIG_KEY = 'lcg_gh_sync_v1';
       const DEFAULT_PORTADAS_BASE = './portadas/';
 
       const CONSOLAS_BASE = ['PS3', 'PS4', 'PS5', 'XBOX 360', 'WII', 'SWITCH 1'];
@@ -854,6 +885,14 @@
         juegos: []
       };
 
+      let ghConfig = {
+        owner: 'lacuevageek2025-oss',
+        repo: 'lacuevageek2025-host',
+        branch: 'main',
+        path: 'juegos.json',
+        token: ''
+      };
+
       let consolaActiva = 'TODAS';
       let isAdmin = sessionStorage.getItem('lcg_admin_ok') === '1';
 
@@ -863,11 +902,9 @@
       const contadorEl = document.getElementById('contador-juegos');
       const buscarEl = document.getElementById('buscar-juego');
       const selectConsolaEl = document.getElementById('juego-consola');
-      const footerPortadasEl = document.getElementById('ruta-portadas-footer');
 
       const modal = document.getElementById('modal-admin');
       const btnAbrir = document.getElementById('btn-abrir-admin');
-      const btnConfigPortadas = document.getElementById('btn-config-portadas');
       const btnCerrar = document.getElementById('btn-cerrar-admin');
       const formLogin = document.getElementById('form-login');
       const panelAdmin = document.getElementById('panel-admin');
@@ -875,6 +912,7 @@
       const formJuego = document.getElementById('form-juego');
       const formConsola = document.getElementById('form-consola');
       const formPortadas = document.getElementById('form-portadas');
+      const formGithub = document.getElementById('form-github');
       const inputPortadasBase = document.getElementById('input-portadas-base');
       const msgAdmin = document.getElementById('msg-admin');
       const btnExportar = document.getElementById('btn-exportar');
@@ -936,11 +974,7 @@
           titulo: String(j?.titulo || 'Sin título').trim(),
           portada: String(j?.portada || '').trim(),
           desc: String(j?.desc || '').trim(),
-          enlaces: {
-            ...enlaces,
-            extraCustomLabel,
-            extraCustomUrl
-          }
+          enlaces: { ...enlaces, extraCustomLabel, extraCustomUrl }
         };
       };
 
@@ -962,9 +996,81 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
       };
 
-      const mostrarMsgAdmin = (texto) => {
+      const guardarGhConfig = () => {
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+      };
+
+      const mostrarMsgAdmin = (texto, esError = false) => {
         msgAdmin.textContent = texto;
+        msgAdmin.className = esError ? 'msg-err' : 'msg-ok';
         msgAdmin.hidden = false;
+      };
+
+      const toBase64Utf8 = (str) => {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      };
+
+      const publicarEnGitHub = async (mensajeCommit = 'Actualizar juegos.json desde LaCuevaGeek2025') => {
+        if (!ghConfig.token || !ghConfig.owner || !ghConfig.repo || !ghConfig.path) {
+          return { ok: false, motivo: 'sin_token' };
+        }
+        const apiBase = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${ghConfig.path.replace(/^\/+/, '')}`;
+        const headers = {
+          Authorization: `Bearer ${ghConfig.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        let sha;
+        const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(ghConfig.branch)}`, { headers });
+        if (getRes.ok) {
+          const info = await getRes.json();
+          sha = info.sha;
+        }
+
+        const body = {
+          message: mensajeCommit,
+          content: toBase64Utf8(JSON.stringify(estado, null, 2)),
+          branch: ghConfig.branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiBase, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) {
+          const errTxt = await putRes.text();
+          throw new Error(`GitHub API ${putRes.status}: ${errTxt.slice(0, 140)}`);
+        }
+        return { ok: true };
+      };
+
+      const persistirYPublicar = async (mensajeLocal, mensajeCommit) => {
+        guardarLocal();
+        try {
+          const res = await publicarEnGitHub(mensajeCommit);
+          if (res.ok) {
+            mostrarMsgAdmin(`${mensajeLocal} Publicado en GitHub (${ghConfig.path}).`);
+            return;
+          }
+        } catch (err) {
+          mostrarMsgAdmin(`${mensajeLocal} No se pudo subir a GitHub: ${err.message}`, true);
+          return;
+        }
+        mostrarMsgAdmin(`${mensajeLocal} Guardado local (configura GitHub Sync para auto-publicar).`);
+      };
+
+      const cargarGhEnFormulario = () => {
+        document.getElementById('gh-owner').value = ghConfig.owner;
+        document.getElementById('gh-repo').value = ghConfig.repo;
+        document.getElementById('gh-branch').value = ghConfig.branch;
+        document.getElementById('gh-path').value = ghConfig.path;
+        document.getElementById('gh-token').value = ghConfig.token;
       };
 
       const activarTabAdmin = (modo) => {
@@ -972,15 +1078,15 @@
         formJuego.hidden = modo !== 'juego';
         formConsola.hidden = modo !== 'consola';
         formPortadas.hidden = modo !== 'portadas';
-        if (modo === 'portadas') {
-          inputPortadasBase.value = estado.portadasBase;
-        }
+        formGithub.hidden = modo !== 'github';
+        if (modo === 'portadas') inputPortadasBase.value = estado.portadasBase;
+        if (modo === 'github') cargarGhEnFormulario();
       };
 
       const resetearFormularioJuego = () => {
         formJuego.reset();
         editIdInput.value = '';
-        btnGuardarJuego.textContent = 'Guardar juego en catálogo';
+        btnGuardarJuego.textContent = 'Guardar juego';
         btnCancelarEdicion.hidden = true;
       };
 
@@ -1000,7 +1106,6 @@
         document.getElementById('link-backport').value = juego.enlaces?.backport || '';
         document.getElementById('link-extra-label').value = juego.enlaces?.extraCustomLabel || '';
         document.getElementById('link-extra-url').value = juego.enlaces?.extraCustomUrl || '';
-
         btnGuardarJuego.textContent = 'Actualizar juego';
         btnCancelarEdicion.hidden = false;
         actualizarVistaAdmin();
@@ -1009,9 +1114,7 @@
 
       const renderTabs = () => {
         tabsEl.innerHTML = '';
-        const todas = ['TODAS', ...estado.consolas];
-
-        todas.forEach((c) => {
+        ['TODAS', ...estado.consolas].forEach((c) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'tab-consola' + (consolaActiva === c ? ' activa' : '');
@@ -1032,50 +1135,33 @@
           opt.textContent = c;
           selectConsolaEl.appendChild(opt);
         });
-        if (estado.consolas.includes(valorActual)) {
-          selectConsolaEl.value = valorActual;
-        }
+        if (estado.consolas.includes(valorActual)) selectConsolaEl.value = valorActual;
       };
 
       const renderJuegos = () => {
-        footerPortadasEl.textContent = `Portadas base: ${estado.portadasBase}`;
-
         const q = (buscarEl.value || '').trim().toLowerCase();
         const filtrados = estado.juegos.filter((j) => {
           const matchConsola = consolaActiva === 'TODAS' || j.consola === consolaActiva;
           const texto = `${j.titulo} ${j.codigo} ${j.consola} ${j.formato} ${j.desc || ''}`.toLowerCase();
-          const matchTexto = !q || texto.includes(q);
-          return matchConsola && matchTexto;
+          return matchConsola && (!q || texto.includes(q));
         });
 
         gridEl.innerHTML = '';
         filtrados.forEach((j) => {
           const card = document.createElement('article');
           card.className = 'juego-card';
-
           const srcPortada = resolverPortada(j.portada, estado.portadasBase);
 
           const botonesEnlaces = [];
           TIPOS_ENLACE.forEach(({ key, label, icon }) => {
             const url = j.enlaces?.[key];
             if (url) {
-              botonesEnlaces.push(`
-                <a href="${escapeHtml(url)}" class="btn-link-tipo tipo-${key}" target="_blank" rel="noopener noreferrer">
-                  <span>${icon} ${label}</span>
-                  <span>&#10140;</span>
-                </a>
-              `);
+              botonesEnlaces.push(`<a href="${escapeHtml(url)}" class="btn-link-tipo tipo-${key}" target="_blank" rel="noopener noreferrer"><span>${icon} ${label}</span><span>&#10140;</span></a>`);
             }
           });
-
           if (j.enlaces?.extraCustomUrl) {
             const etiqueta = j.enlaces.extraCustomLabel || 'Extra';
-            botonesEnlaces.push(`
-              <a href="${escapeHtml(j.enlaces.extraCustomUrl)}" class="btn-link-tipo tipo-extra_custom" target="_blank" rel="noopener noreferrer">
-                <span>&#128279; ${escapeHtml(etiqueta)}</span>
-                <span>&#10140;</span>
-              </a>
-            `);
+            botonesEnlaces.push(`<a href="${escapeHtml(j.enlaces.extraCustomUrl)}" class="btn-link-tipo tipo-extra_custom" target="_blank" rel="noopener noreferrer"><span>&#128279; ${escapeHtml(etiqueta)}</span><span>&#10140;</span></a>`);
           }
 
           card.innerHTML = `
@@ -1083,7 +1169,7 @@
               <div class="portada-wrap">
                 ${
                   srcPortada
-                    ? `<img src="${escapeHtml(srcPortada)}" alt="Portada de ${escapeHtml(j.titulo)}" class="portada-img" loading="lazy">`
+                    ? `<img src="${escapeHtml(srcPortada)}" alt="Portada de ${escapeHtml(j.titulo)}" class="portada-img" loading="lazy" referrerpolicy="no-referrer">`
                     : `<div class="portada-fallback"><strong>Sin portada</strong><span>${escapeHtml(j.codigo || j.consola)}</span></div>`
                 }
               </div>
@@ -1098,11 +1184,7 @@
               </div>
             </div>
             <div class="links-seccion">
-              ${
-                botonesEnlaces.length
-                  ? `<div class="links-grid">${botonesEnlaces.join('')}</div>`
-                  : `<div class="sin-enlaces">Sin enlaces cargados aún</div>`
-              }
+              ${botonesEnlaces.length ? `<div class="links-grid">${botonesEnlaces.join('')}</div>` : `<div class="sin-enlaces">Sin enlaces cargados aún</div>`}
               <div class="juego-acciones-admin" data-admin-actions></div>
             </div>
           `;
@@ -1111,15 +1193,12 @@
           if (imgEl) {
             imgEl.addEventListener('error', () => {
               const wrap = imgEl.parentElement;
-              if (wrap) {
-                wrap.innerHTML = `<div class="portada-fallback"><strong>No cargó la portada</strong><span>${escapeHtml(srcPortada)}</span></div>`;
-              }
+              if (wrap) wrap.innerHTML = `<div class="portada-fallback"><strong>No cargó la portada</strong><span>${escapeHtml(srcPortada)}</span></div>`;
             });
           }
 
           if (isAdmin) {
             const actionsWrap = card.querySelector('[data-admin-actions]');
-
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
             editBtn.className = 'btn-editar';
@@ -1130,10 +1209,10 @@
             delBtn.type = 'button';
             delBtn.className = 'btn-eliminar';
             delBtn.textContent = 'Borrar';
-            delBtn.addEventListener('click', () => {
+            delBtn.addEventListener('click', async () => {
               estado.juegos = estado.juegos.filter((item) => item.id !== j.id);
-              guardarLocal();
               renderJuegos();
+              await persistirYPublicar('Juego borrado.', `Borrar ${j.titulo}`);
             });
 
             actionsWrap.appendChild(editBtn);
@@ -1156,29 +1235,14 @@
         tab.addEventListener('click', () => activarTabAdmin(tab.dataset.tab));
       });
 
-      btnAbrir.addEventListener('click', () => {
-        actualizarVistaAdmin();
-        modal.hidden = false;
-      });
-
-      btnConfigPortadas.addEventListener('click', () => {
-        actualizarVistaAdmin();
-        if (isAdmin) activarTabAdmin('portadas');
-        modal.hidden = false;
-      });
-
+      btnAbrir.addEventListener('click', () => { actualizarVistaAdmin(); modal.hidden = false; });
       btnCerrar.addEventListener('click', () => { modal.hidden = true; });
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.hidden = true;
-      });
-
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
       btnCancelarEdicion.addEventListener('click', resetearFormularioJuego);
 
       formLogin.addEventListener('submit', (e) => {
         e.preventDefault();
-        const u = document.getElementById('user-admin').value.trim();
-        const p = document.getElementById('pass-admin').value;
-        if (u === ADMIN_USER && p === ADMIN_PASS) {
+        if (document.getElementById('user-admin').value.trim() === ADMIN_USER && document.getElementById('pass-admin').value === ADMIN_PASS) {
           isAdmin = true;
           sessionStorage.setItem('lcg_admin_ok', '1');
           errLogin.hidden = true;
@@ -1198,7 +1262,7 @@
         renderJuegos();
       });
 
-      formJuego.addEventListener('submit', (e) => {
+      formJuego.addEventListener('submit', async (e) => {
         e.preventDefault();
         const editId = editIdInput.value.trim();
         const juegoData = normalizarJuego({
@@ -1222,36 +1286,45 @@
 
         if (editId) {
           estado.juegos = estado.juegos.map((item) => (item.id === editId ? juegoData : item));
-          mostrarMsgAdmin('Juego actualizado. Exporta juegos.json para publicarlo.');
         } else {
           estado.juegos.unshift(juegoData);
-          mostrarMsgAdmin('Juego guardado. Exporta juegos.json para publicarlo.');
         }
 
-        guardarLocal();
         renderJuegos();
         resetearFormularioJuego();
+        await persistirYPublicar(editId ? 'Juego actualizado.' : 'Juego guardado.', `${editId ? 'Actualizar' : 'Agregar'} ${juegoData.titulo}`);
       });
 
-      formConsola.addEventListener('submit', (e) => {
+      formConsola.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nombre = document.getElementById('nueva-consola').value.trim().toUpperCase();
         if (nombre && !estado.consolas.includes(nombre)) {
           estado.consolas.push(nombre);
-          guardarLocal();
           renderTabs();
           renderJuegos();
           formConsola.reset();
-          mostrarMsgAdmin(`Consola "${nombre}" agregada.`);
+          await persistirYPublicar(`Consola "${nombre}" agregada.`, `Agregar consola ${nombre}`);
         }
       });
 
-      formPortadas.addEventListener('submit', (e) => {
+      formPortadas.addEventListener('submit', async (e) => {
         e.preventDefault();
         estado.portadasBase = normalizarBasePortadas(inputPortadasBase.value);
-        guardarLocal();
         renderJuegos();
-        mostrarMsgAdmin(`Dirección de portadas actualizada a: ${estado.portadasBase}`);
+        await persistirYPublicar(`Portadas base: ${estado.portadasBase}.`, 'Actualizar portadasBase en juegos.json');
+      });
+
+      formGithub.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        ghConfig = {
+          owner: document.getElementById('gh-owner').value.trim(),
+          repo: document.getElementById('gh-repo').value.trim(),
+          branch: document.getElementById('gh-branch').value.trim() || 'main',
+          path: document.getElementById('gh-path').value.trim() || 'juegos.json',
+          token: document.getElementById('gh-token').value.trim()
+        };
+        guardarGhConfig();
+        await persistirYPublicar('Configuración guardada.', 'Sync juegos.json desde panel web');
       });
 
       btnExportar.addEventListener('click', () => {
@@ -1269,16 +1342,14 @@
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = async () => {
           try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
-            estado = normalizarEstado(parsed);
-            guardarLocal();
+            estado = normalizarEstado(JSON.parse(String(reader.result || '{}')));
             renderTabs();
             renderJuegos();
-            mostrarMsgAdmin('Catálogo JSON importado correctamente.');
+            await persistirYPublicar('Catálogo JSON importado.', 'Importar juegos.json');
           } catch {
-            mostrarMsgAdmin('Error: el archivo JSON no es válido.');
+            mostrarMsgAdmin('Error: el archivo JSON no es válido.', true);
           }
         };
         reader.readAsText(file);
@@ -1287,12 +1358,13 @@
 
       buscarEl.addEventListener('input', renderJuegos);
 
-      // Carga inicial desde localStorage (v3 o anteriores) y luego intenta juegos.json
       try {
-        const rawLocal =
-          localStorage.getItem(STORAGE_KEY) ||
-          LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean) ||
-          'null';
+        const rawGh = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || 'null');
+        if (rawGh) ghConfig = { ...ghConfig, ...rawGh };
+      } catch {}
+
+      try {
+        const rawLocal = localStorage.getItem(STORAGE_KEY) || LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean) || 'null';
         const local = JSON.parse(rawLocal);
         if (local) estado = normalizarEstado(local);
       } catch {}
