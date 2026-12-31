@@ -10,6 +10,24 @@
   ],
   "juegos": [
     {
+      "id": "game_1798691049418",
+      "consola": "PS4",
+      "codigo": "CUSA00419",
+      "formato": "PKG",
+      "titulo": "Grand Theft Auto V",
+      "portada": "https://www.superpsx.com/wp-content/uploads/2023/08/GTA-5-PS4-PKG.webp",
+      "desc": "Grand Theft Auto V is an action-adventure game developed by Rockstar North and published by Rockstar Games, released on November 18, 2014, for PlayStation 4. This title offers an expansive open-world experience with stunning graphics and immersive gameplay. The “GTA 5” PS4 Fake PKG and ISO are available for download, and game updates & DLC (PKG) can be installed on any exploited PlayStation 4 via USB or FTP.",
+      "enlaces": {
+        "base": "https://vikingfile.com/d/qATAfmcVV3/%5BSuperPSX%5D-Grand.Theft.Auto.V%E2%80%8B-CUSA00419-USA-Game-PS4-CyB1K.pkg.pkg",
+        "update": "https://vikingfile.com/d/Zq1IdI1Jp0/%5BSPSX%5D-Grand.Theft.Auto.V-CUSA00419-USA-UPDATE-v1.57-7.50%2B.pkg",
+        "dlc": "",
+        "extras": "",
+        "backport": "",
+        "extraCustomLabel": "",
+        "extraCustomUrl": ""
+      }
+    },
+    {
       "id": "game_1798681438903",
       "consola": "PS4",
       "codigo": "CUSA04841",
