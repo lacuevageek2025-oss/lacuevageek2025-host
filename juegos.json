@@ -10,6 +10,24 @@
   ],
   "juegos": [
     {
+      "id": "game_1798681438903",
+      "consola": "PS4",
+      "codigo": "CUSA04841",
+      "formato": "PKG",
+      "titulo": "No Mans Sky Beyond",
+      "portada": "https://www.superpsx.com/wp-content/uploads/2022/10/No-Mans-Sky-Beyond-PS4-PKG.webp",
+      "desc": "",
+      "enlaces": {
+        "base": "https://1fichier.com/?benndg6pwbt1x6fegij3&af=4186346",
+        "update": "https://1fichier.com/?eek9rw29aj7sxtetp68k&af=4186346",
+        "dlc": "",
+        "extras": "https://1fichier.com/?ieou41jiu2afn2mqoqkx&af=4186346",
+        "backport": "",
+        "extraCustomLabel": "Fix Opcional",
+        "extraCustomUrl": ""
+      }
+    },
+    {
       "id": "game_1798679923136",
       "consola": "PS5",
       "codigo": "",
