@@ -1,4 +1,5 @@
 {
+  "portadasBase": "./portadas/",
   "consolas": [
     "PS3",
     "PS4",
