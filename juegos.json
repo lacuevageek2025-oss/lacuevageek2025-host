@@ -10,6 +10,24 @@
   ],
   "juegos": [
     {
+      "id": "game_1798761712932",
+      "consola": "PS4",
+      "codigo": "CUSA57220",
+      "formato": "PKG",
+      "titulo": "EA SPORTS FC 27",
+      "portada": "https://www.superpsx.com/wp-content/uploads/2026/09/EA-SPORTS-FC-27-PS4-PKG.jpg",
+      "desc": "EA SPORTS FC 27 PS4 is the latest football simulation from EA Sports, delivering authentic football action with improved gameplay, new career features, Football Ultimate Team updates, and a wide range of licensed players, clubs, leagues, and stadiums. The game introduces a rebuilt Transfer Market in Manager Career, a new FUT Gallery, and more responsive gameplay across its core modes. The EA SPORTS FC 27 PS4 Fake PKG is now available for download and installation, and game updates & DLC (PKG) can be installed on any exploited PlayStation 4 via USB or FTP.",
+      "enlaces": {
+        "base": "https://patrins-ingest.219ea6d46709e3cc04e72ffa62d6beec.r2.cloudflarestorage.com/in/38e65f729be10d017945de32?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=424089235d536af5a178343f840d79d1%2F20261231%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261231T235816Z&X-Amz-Expires=43200&X-Amz-Signature=818ef5a89cf1736c6317da0f489bd9958d9e429fde0acb8a9b76374a311473e7&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22%5BSPSX%5D-EA.SPORTS.FC.27-CUSA57220-USA-GAME-v1.00-12.00%2B.pkg%22%3B%20filename%2A%3DUTF-8%27%27%255BSPSX%255D-EA.SPORTS.FC.27-CUSA57220-USA-GAME-v1.00-12.00%252B.pkg&response-content-type=application%2Foctet-stream&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+        "update": "https://patrins-ingest.219ea6d46709e3cc04e72ffa62d6beec.r2.cloudflarestorage.com/in/cc07036e102e2ad668fb9ef3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=424089235d536af5a178343f840d79d1%2F20261231%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261231T235938Z&X-Amz-Expires=43200&X-Amz-Signature=aa723dcddec919e07cf02e52a191a4c4012e6d0218fbaa143bd6ba257d99b8e9&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22%5BSPSX%5D-EA.SPORTS.FC.27-CUSA57220-USA-UPDATE-v1.10-Fix-5.05-12.00%2B.pkg%22%3B%20filename%2A%3DUTF-8%27%27%255BSPSX%255D-EA.SPORTS.FC.27-CUSA57220-USA-UPDATE-v1.10-Fix-5.05-12.00%252B.pkg&response-content-type=application%2Foctet-stream&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+        "dlc": "",
+        "extras": "https://patrins-ingest.219ea6d46709e3cc04e72ffa62d6beec.r2.cloudflarestorage.com/in/71f118f308e1ec3826fa0525?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=424089235d536af5a178343f840d79d1%2F20270101%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270101T000021Z&X-Amz-Expires=43200&X-Amz-Signature=54b15606bbb95d7d89ba52cd894cf14ebae0275e769300e668e0397c179189d8&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22%5BSPSX%5D-CUSA57220-USA-DLC-EA.SPORTS.FC.27.Unlock.pkg%22%3B%20filename%2A%3DUTF-8%27%27%255BSPSX%255D-CUSA57220-USA-DLC-EA.SPORTS.FC.27.Unlock.pkg&response-content-type=application%2Foctet-stream&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+        "backport": "",
+        "extraCustomLabel": "",
+        "extraCustomUrl": ""
+      }
+    },
+    {
       "id": "game_1798692369405",
       "consola": "PS4",
       "codigo": "CUSA15090",
